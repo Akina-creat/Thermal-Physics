@@ -118,6 +118,11 @@
             <div class="study-note">
               <p><strong>先只看两个基矢。</strong> 若 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo>=</mo><msub><mi>c</mi><mn>1</mn></msub><msub><mi>ϕ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>c</mi><mn>2</mn></msub><msub><mi>ϕ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\psi=c_1\phi_1+c_2\phi_2</annotation></semantics></math></span>，量子态的两个分量就是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>c</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">c_1,c_2</annotation></semantics></math></span>。在这组基上测量时，归一化条件是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>c</mi><mn>1</mn></msub><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>+</mo><mi mathvariant="normal">∣</mi><msub><mi>c</mi><mn>2</mn></msub><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|c_1|^2+|c_2|^2=1</annotation></semantics></math></span>，两个结果的概率分别是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>c</mi><mn>1</mn></msub><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|c_1|^2</annotation></semantics></math></span> 和 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>c</mi><mn>2</mn></msub><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|c_2|^2</annotation></semantics></math></span>。系数本身可以是复数。</p>
             </div>
+            <details class="lecture-proof" open>
+              <summary>完备、正交、归一分别保证什么？</summary>
+              <p>正交意味着沿一个基矢投影时，其他方向的贡献都消失。归一把每个基矢的长度定为 1，投影所得的数就直接是展开系数。完备保证任意允许的态都能由这些基矢展开。</p>
+              <p>例如只保留前两个正交归一基矢时，投影所得态的模平方是 |C₁|² + |C₂|²。若原态已归一而这个和只有 0.8，说明其余方向上还留有 0.2 的概率。离散基展开中的求和，在连续谱部分要换成积分。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-6">
             <div class="source-page-heading">
@@ -138,6 +143,11 @@
             <p>若 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>O</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat O</annotation></semantics></math></span> 在位置表象中是对角的，即它的作用相当于乘以经典函数 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(x)</annotation></semantics></math></span>，就可以用 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>ψ</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\psi(x,t)|^2</annotation></semantics></math></span> 作为概率密度计算积分。在时刻 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> 把粒子测在位置 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 附近的概率是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>ψ</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mi mathvariant="normal">d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">|\psi(x,t)|^2\dif x</annotation></semantics></math></span>。波函数本身还包含相位信息，粒子干涉等现象要用相位才能解释。</p>
             <p>测量之前，粒子在不同位置各有一定的被测概率。测量给出一个具体的位置结果，不能由概率分布推断粒子曾经沿一条经典轨迹在这些位置间移动。量子力学中的这一概率，即使对单个粒子也存在。统计力学中的概率则用于描述系综里不同态的权重。</p>
 
+            <details class="lecture-proof" open>
+              <summary>为什么期望值是实数？</summary>
+              <p>内积取复共轭会交换左右两项。若 O 是自伴算符，则 ⟨ψ|Oψ⟩ 的复共轭等于 ⟨Oψ|ψ⟩，又等于 ⟨ψ|Oψ⟩，所以结果为实数。</p>
+              <p>把归一化态按 O 的本征基展开，正交性消去交叉项，得到 ⟨O⟩ = ∑ₙ |Cₙ|² Oₙ。若测量值只能是 ±1，概率分别为 3/4 和 1/4，平均值为 1/2。单次测量仍只会给出 +1 或 −1。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-7">
             <div class="source-page-heading">
@@ -159,6 +169,11 @@
             <div class="study-note">
               <p><strong>对易子怎么读。</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo separator="true">,</mo><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo stretchy="false">]</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">[\hat x,\hat p]f</annotation></semantics></math></span> 是「先作用 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>p</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat p</annotation></semantics></math></span> 再作用 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat x</annotation></semantics></math></span>」减去倒过来的结果。第二种顺序里，导数会同时作用在 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 和 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span> 上，因此两项相减后还多出 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi mathvariant="normal">ℏ</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">i\hbar f</annotation></semantics></math></span>。</p>
             </div>
+            <details class="lecture-proof" open>
+              <summary>把对易子真正作用到波函数上</summary>
+              <p>取可微函数 ψ(x)。先乘 x 再求导会用到乘积法则，得到 p̂(xψ) = −iℏ(ψ + xψ′)。先求导再乘 x 则得到 xp̂ψ = −iℏxψ′。两项相减后只剩 iℏψ。</p>
+              <p>因此 [x̂,p̂] = iℏI。不同方向上，求 x 导数时 y 是常数，所以 [ŷ,p̂ₓ] = 0。讲义中省略 ℏ 的式子可按 ℏ = 1 理解。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-8">
             <div class="source-page-heading">
@@ -187,6 +202,11 @@
             \end{aligned}</annotation></semantics></math></span></div>
             <p>微观量子力学中的系数 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><msub><mi>C</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{C_n(t)\}</annotation></semantics></math></span>，在描述微观状态及其动力学这一点上，类似于经典力学中的 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><mi>p</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>q</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{p(t),q(t)\}</annotation></semantics></math></span>。</p>
 
+            <details class="lecture-proof" open>
+              <summary>分离变量为什么产生能量本征方程？</summary>
+              <p>把 ψ(x,t) = C(t)φ(x) 代入含时方程。哈密顿量与时间无关时，分离后左侧 iℏC′/C 只依赖时间，右侧 (Hφ)/φ 只依赖位置。在两边有定义处，它们只能等于同一个常数 E。</p>
+              <p>空间部分满足 Hφ = Eφ，时间部分给出 C(t) = C(0) exp(−iEt/ℏ)。将各个解叠加后，初态决定每一项的系数 Cₙ(0) = ⟨φₙ|ψ(0)⟩。若演化方程含有 |ψ|²ψ，代入两个解的和会出现交叉项，线性叠加一般就失效了。</p>
+            </details>
           </div>
           <h3>4.1.2 表象理论</h3>
           <div class="source-page" id="pdf-page-9">
@@ -219,6 +239,11 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
             <p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mo>†</mo></msup><mo>=</mo><mo stretchy="false">(</mo><msubsup><mi>C</mi><mn>1</mn><mo>∗</mo></msubsup><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><msubsup><mi>C</mi><mn>2</mn><mo>∗</mo></msubsup><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mo>…</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C^\dagger=(C_1^*(t),C_2^*(t),\ldots)</annotation></semantics></math></span>。给定基 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><msub><mi>ϕ</mi><mi>n</mi></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{\phi_n\}</annotation></semantics></math></span> 后，<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo separator="true">,</mo><mi>B</mi><mo separator="true">,</mo><mi>O</mi></mrow><annotation encoding="application/x-tex">C,B,O</annotation></semantics></math></span> 分别是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo separator="true">,</mo><mi>φ</mi><mo separator="true">,</mo><mover accent="true"><mi>O</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\psi,\varphi,\hat O</annotation></semantics></math></span> 的表示，因此</p>
             <div class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>ψ</mi><mo separator="true">,</mo><mi>φ</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>C</mi><mo>†</mo></msup><mi>B</mi><mo separator="true">,</mo><mspace width="2em"/><mo stretchy="false">(</mo><mi>ψ</mi><mo separator="true">,</mo><mover accent="true"><mi>O</mi><mo>^</mo></mover><mi>ψ</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>C</mi><mo>†</mo></msup><mi>O</mi><mi>C</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">(\psi,\varphi)=C^\dagger B,\qquad (\psi,\hat O\psi)=C^\dagger O C.</annotation></semantics></math></span></div>
 
+            <details class="lecture-proof" open>
+              <summary>从矩阵元读出演化后的分量</summary>
+              <p>令 |χ⟩ = O|ψ⟩。在左边投影到第 n 个基矢，得到 χₙ = ∑ₘ Oₙₘ Cₘ。第二个下标 m 表示输入方向，第一个下标 n 表示输出方向。</p>
+              <p>若 O 自伴，则 Oₙₘ = Oₘₙ*。对角元是实数，非对角元可以是复数。只有在选定的基把 O 对角化时，才可直接把它的对角元当作这一组基矢的本征值。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-11">
             <div class="source-page-heading">
@@ -238,6 +263,11 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
             <p><strong>原讲义思考题。</strong> 在位置表象里怎样表示动量算符？可直接使用 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>i</mi><mi mathvariant="normal">ℏ</mi><msub><mi mathvariant="normal">∂</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">-i\hbar\partial_x</annotation></semantics></math></span> 的作用。</p>
             <p>另取一套完备正交归一基 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><msub><mi>χ</mi><mi>n</mi></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{\chi_n\}</annotation></semantics></math></span>。在新基中 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo>=</mo><msub><mo>∑</mo><mi>n</mi></msub><msubsup><mi>C</mi><mi>n</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><msub><mi>χ</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\psi=\sum_n C&#x27;_n\chi_n</annotation></semantics></math></span>，且 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>O</mi><mrow><mi>n</mi><mi>m</mi></mrow><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>=</mo><mo stretchy="false">(</mo><msub><mi>χ</mi><mi>n</mi></msub><mo separator="true">,</mo><mover accent="true"><mi>O</mi><mo>^</mo></mover><msub><mi>χ</mi><mi>m</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O&#x27;_{nm}=(\chi_n,\hat O\chi_m)</annotation></semantics></math></span>。接下来求这两个表象之间的线性变换。</p>
 
+            <details class="lecture-proof" open>
+              <summary>连续表象下的矩阵元</summary>
+              <p>位置本征函数 δ(x−x′) 的含义由积分规定。用 x 乘它与用 x′ 乘它效果相同，因为积分只抽取 x = x′ 处的值。连续基的正交关系用 δ 函数代替离散的克罗内克符号。</p>
+              <p>在位置表象中，动量的矩阵元是 ⟨x|p̂|x′⟩ = −iℏ ∂ₓδ(x−x′)。乘上 ψ(x′) 并对 x′ 积分，先利用 δ 函数还原 ψ(x)，再对 x 求导，便得到 −iℏψ′(x)。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-12">
             <div class="source-page-heading">
@@ -262,6 +292,11 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
               <img src="assets/quantum-basis-change.png" width="1273" height="572" loading="lazy" alt="两图中的绿色箭头相同，右图坐标轴旋转 65 度，虚线投影的位置随坐标轴改变。">
               <figcaption><strong>换基改变分量，向量保持原样</strong>虚线把同一个箭头投影到两套坐标轴上。把二维坐标换成量子态在基矢上的系数，就得到换表象的直观图像。</figcaption>
             </figure>
+            <details class="lecture-proof" open>
+              <summary>证明换基矩阵是酉矩阵</summary>
+              <p>取 Tₘₙ = ⟨φₘ|ψₙ⟩，其中 φ 是旧基，ψ 是新基。第 n 列就是新基第 n 个向量在旧基里的分量。两列做内积，得到 (T†T)ᵢⱼ = ∑ₘ ⟨ψᵢ|φₘ⟩⟨φₘ|ψⱼ⟩ = δᵢⱼ。</p>
+              <p>同样用新基的完备性计算两行的内积，得到 TT† = I。由 C = TC′ 可知 O 作用后的旧分量既等于 OTC′，也等于 TO′C′。这对任意 C′ 成立，故 OT = TO′，右乘 T† 即得 O = TO′T†。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-13">
             <div class="source-page-heading">
@@ -300,6 +335,11 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
             =\sum_{n&#x27;}\delta_{nn&#x27;}\delta_{n&#x27;m}=\delta_{nm}.</annotation></semantics></math></span></div>
             <p>这里外积是投影算符。反过来写成 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mpadded><mo stretchy="false">⟨</mo><mrow><msub><mi>ϕ</mi><msup><mi>n</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub><mi mathvariant="normal">∣</mi><msub><mi>ϕ</mi><msup><mi>n</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub></mrow><mo stretchy="false">⟩</mo></mpadded></mrow><annotation encoding="application/x-tex">\braket{\phi_{n&#x27;}|\phi_{n&#x27;}}</annotation></semantics></math></span> 就只有标量 1。</p>
 
+            <details class="lecture-proof" open>
+              <summary>把单位算符的证明写成矩阵元</summary>
+              <p>令 P = ∑ₖ |φₖ⟩⟨φₖ|。在第 n 行、第 m 列，P 的矩阵元是 ∑ₖ δₙₖ δₖₘ。只有 k = n 和 k = m 同时成立才有贡献，因此结果为 δₙₘ。</p>
+              <p>这恰好是单位矩阵。若颠倒左右顺序，把每项写成 ⟨φₖ|φₖ⟩，每一项都等于数字 1。在 d 维空间里这样相加得到 d，也就是单位算符的迹。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-15">
             <div class="source-page-heading">
@@ -367,6 +407,11 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
             <div class="study-note">
               <p><strong>先分清两个下标。</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n=m</annotation></semantics></math></span> 时乘积是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>C</mi><mi>n</mi></msub><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|C_n|^2</annotation></semantics></math></span>，代表这个本征态的权重。<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo mathvariant="normal">≠</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n\ne m</annotation></semantics></math></span> 时是两个不同分量的交叉项。本节采用的微正则假设使交叉项的平衡平均为零，能量壳内的对角权重相同。</p>
             </div>
+            <details class="lecture-proof" open>
+              <summary>时间平均能解释哪一步？</summary>
+              <p>能量本征态展开中，交叉项带有相位 exp[i(Eₙ−Eₘ)t/ℏ]。记频率差为 ω，在时长 τ 内该因子的平均为 (exp(iωτ)−1)/(iωτ)。当 |ω|τ 很大时，平均值的模至多为 2/(|ω|τ)。</p>
+              <p>若两个基矢能量相同，因子始终为 1，时间平均无法消去这种相干性。对角项的大小也不会自动变成相等。因此讲义把壳内等权和平均后的非对角项消失列作统计假设。能量窗要比宏观能量尺度窄，同时能包含许多微观态。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-17">
             <div class="source-page-heading">
@@ -424,6 +469,11 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
               <img src="assets/quantum-density-comparison.png" width="1076" height="560" loading="lazy" alt="两幅二乘二矩阵的对角元都为二分之一。左侧叠加态的非对角元为二分之一，右侧统计混合的非对角元为零。">
               <figcaption><strong>对角线相同，为什么两种状态仍有区别？</strong>在同一组基里，等幅同相的叠加与各占一半的统计混合，测到这两个基态的概率都是 1/2。叠加态的非对角元记录两分量间的相干性，换一种测量就有可能区分两者。</figcaption>
             </figure>
+            <details class="lecture-proof" open>
+              <summary>从任意制备方案得到密度算符</summary>
+              <p>设第 a 种制备方案以概率 pₐ 产生归一化态 |ψₐ⟩。把投影加权求和，ρ = ∑ₐ pₐ |ψₐ⟩⟨ψₐ|。这些态可以彼此不正交。每个投影的迹为 1，所以 Tr ρ = ∑ₐ pₐ = 1。</p>
+              <p>任取 |v⟩，都有 ⟨v|ρ|v⟩ = ∑ₐ pₐ |⟨v|ψₐ⟩|² ≥ 0。再用完备关系展开 Tr(ρO)，得到 ∑ₐ pₐ ⟨ψₐ|O|ψₐ⟩。这样，制备概率和每种制备中的量子期望值就合并成了同一个迹。</p>
+            </details>
           </div>
         </section>
 
@@ -467,6 +517,11 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
               <img src="assets/quantum-energy-shell.png" width="985" height="404" loading="lazy" alt="横轴为能量。E 与 E 加 Δ 之间的短线标为等权，窗口外的短线权重为零。">
               <figcaption><strong>能量壳是一段能量窗口</strong>每条短线代表一个示意能量本征态。微正则系综只给窗口内的态分配权重。</figcaption>
             </figure>
+            <details class="lecture-proof" open>
+              <summary>从投影算符读出态数和熵</summary>
+              <p>壳内的本征矢经过投影 P 后保持原样，壳外的变成零。因此 P² = P，Tr P 就是壳内态数 Ω。把 P 除以 Ω 后得到 ρ，每个非零本征值都是 1/Ω。</p>
+              <p>代入熵公式 −k Tr(ρ ln ρ)，壳内 Ω 项之和为 −kΩ(1/Ω) ln(1/Ω) = k ln Ω。壳外按极限 0 ln 0 = 0 处理。若窗口一个态也没有，便无法归一化。</p>
+            </details>
           </div>
           <h3>4.3.2 正则系综</h3>
           <div class="source-page" id="pdf-page-20">
@@ -532,6 +587,11 @@ S&amp;=-\frac{\partial A}{\partial T}\\
               <p>平均内能是激发态概率乘以 ε。温度接近零时几乎都在基态，温度远高于能级间隔对应的温度时，两种概率趋向各半。</p>
               <noscript>启用 JavaScript 后可调温。当前概率对应 k<sub>B</sub>T/ε = 1。</noscript>
             </section>
+            <details class="lecture-proof" open>
+              <summary>用求导检查两能级的热力学结果</summary>
+              <p>单个子系统的配分函数为 1 + exp(−βε)。对其对数求 β 导数时，基态项的导数为零，激发态项给出 −ε exp(−βε)。取负号就得到平均能量，即能级间隔乘以激发态概率。</p>
+              <p>若有 N 个可独立计数的相同子系统，总配分函数是单个配分函数的 N 次方。取对数后变成 N 倍，所以总内能也为 N 倍。低温时总内能趋于 0，高温时趋于 Nε/2。</p>
+            </details>
           </div>
           <h3>4.3.3 巨正则系综</h3>
           <div class="source-page" id="pdf-page-21-2">
@@ -576,6 +636,11 @@ S&amp;=-\frac{\partial A}{\partial T}\\
             \end{aligned}</annotation></semantics></math></span></div>
             <p>这里的 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span> 是增加一个同样的、可独立计数的子系统时的自由能增量。符号结论使用本例指定的能量零点。</p>
 
+            <details class="lecture-proof" open>
+              <summary>从巨配分函数恢复固定粒子数的概率</summary>
+              <p>把固定粒子数 n 的所有态先求和得到正则配分函数 Qₙ（这里下标 n 表示粒子数）。恰有 n 个粒子的概率为 zⁿQₙ/Ξ，Ξ 是所有这些权重之和。于是对任意观测量，先算给定 n 时的条件平均，再乘这个概率并求和。</p>
+              <p>对 Ξ 中的每一项施加 z∂/∂z，会把幂次 n 提到前面。除以 Ξ 后得到平均粒子数 z∂ ln Ξ/∂z。再对平均粒子数施加同一个微分运算，就得到粒子数方差。这里固定温度和体积。</p>
+            </details>
           </div>
           <h3>4.3.4 利用储存库推导系综</h3>
           <div class="source-page" id="pdf-page-22-2">
@@ -603,6 +668,11 @@ k_B\ln\Omega_R(U_{\rm tot}-E_n)
             <div class="study-note">
               <p><strong>为什么指数带负号？</strong> 小系统多拿走能量 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">E_n</annotation></semantics></math></span>，热库就少了这些能量。对普通的正温热库，这会减少热库能访问的状态数。因此小系统能量越高，搭配的热库状态越少。</p>
             </div>
+            <details class="lecture-proof" open>
+              <summary>把储存库的泰勒展开写全</summary>
+              <p>设储存库得到全部能量和粒子时的熵为 S₀。小系统取走能量 E 和粒子数 N 后，储存库熵的一阶近似为 S₀ − E/T + μN/T。两项分别来自固定体积下的偏导 1/T 和 −μ/T。</p>
+              <p>储存库态数正比于 exp(S/k)。共同的 exp(S₀/k) 在归一化时约去，留下 exp[−β(E−μN)]。当粒子数固定时，含 μN 的因子也约去。忽略高阶项要求储存库足够大，交换后温度和化学势的变化可忽略。</p>
+            </details>
           </div>
           <h3>4.3.5 热力学第三定律</h3>
           <div class="source-page" id="pdf-page-23-2">
@@ -627,6 +697,11 @@ k_B\ln\Omega_R(U_{\rm tot}-E_n)
             <div class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>−</mo><mi>S</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi mathvariant="normal">d</mi><msup><mi>T</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mtext> </mtext><mfrac><mrow><msub><mi>C</mi><mi>V</mi></msub><mo stretchy="false">(</mo><msup><mi>T</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow><msup><mi>T</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mfrac><mo>∝</mo><msup><mi>T</mi><mn>3</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">S(T)-S(0)=\int_0^T\dif T&#x27;\,\frac{C_V(T&#x27;)}{T&#x27;}\propto T^3 .</annotation></semantics></math></span></div>
             <p>这解释了相应晶体模型的低温熵行为。讲义指出，不能只凭上述例子给出第三定律的普适证明。一般应检查实际系统的基态简并和低能谱。</p>
 
+            <details class="lecture-proof" open>
+              <summary>从低温热容积分到熵</summary>
+              <p>若最低激发能隙为 ΔE，且 kT 远小于 ΔE，第一激发态相对基态的单态权重为 exp[−ΔE/(kT)]。宏观晶体的低频振动却可以具有极小的能量，需另看低温热容。</p>
+              <p>德拜模型给出定容热容约为 aT³。由 dS = Cᵥ dT/T，从 0 积分到 T 得到 S(T) − S(0) ≈ aT³/3。这个积分说明熵差如何趋于零，零温常数仍取决于基态性质。</p>
+            </details>
           </div>
         </section>
 
@@ -690,6 +765,11 @@ p_x=\frac{2\pi\hbar}{L}m_x,\qquad m_x\in\mathbb Z.
             <p>对另外两个方向同理，所以 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">p</mi><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">ℏ</mi><mi mathvariant="normal">/</mi><mi>L</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>m</mi><mi>x</mi></msub><mo separator="true">,</mo><msub><mi>m</mi><mi>y</mi></msub><mo separator="true">,</mo><msub><mi>m</mi><mi>z</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf p=(2\pi\hbar/L)(m_x,m_y,m_z)</annotation></semantics></math></span>，各整数分量可取 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo separator="true">,</mo><mo>±</mo><mn>1</mn><mo separator="true">,</mo><mo>±</mo><mn>2</mn><mo separator="true">,</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">0,\pm1,\pm2,\ldots</annotation></semantics></math></span>。令 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msup><mi>L</mi><mn>3</mn></msup><mo separator="true">,</mo><mtext> </mtext><mi>h</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">ℏ</mi></mrow><annotation encoding="application/x-tex">V=L^3,\ h=2\pi\hbar</annotation></semantics></math></span>，当 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">L\to\infty</annotation></semantics></math></span> 时</p>
             <div class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi mathvariant="bold">p</mi></munder><mo>=</mo><munder><mo>∑</mo><mi mathvariant="bold">m</mi></munder><mtext> </mtext><mo>⟶</mo><mtext> </mtext><mfrac><mi>V</mi><msup><mi>h</mi><mn>3</mn></msup></mfrac><mo>∫</mo><msup><mi mathvariant="normal">d</mi><mn>3</mn></msup><mi>p</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\sum_{\mathbf p}=\sum_{\mathbf m}\ \longrightarrow\ \frac{V}{h^3}\int\dif^3p .</annotation></semantics></math></span></div>
 
+            <details class="lecture-proof" open>
+              <summary>一个动量态占多大体积？</summary>
+              <p>周期边界条件要求平面波沿任一方向走过盒长 L 后相位变化为 2π 的整数倍。于是相邻允许动量的间距为 2πℏ/L = h/L。三个方向相乘，一个格点占据的动量体积为 h³/V。</p>
+              <p>半径 p、厚度 dp 的球壳体积为 4πp²dp，忽略自旋时其中约有 4πVp²dp/h³ 个态。再用 ε = p²/(2m) 和 dp = m dε/p，得到每单位能量的态数 4πVm√(2mε)/h³。若有独立的自旋简并度，还要乘上该因子。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-27">
             <div class="source-page-heading">
@@ -727,6 +807,11 @@ p_x=\frac{2\pi\hbar}{L}m_x,\qquad m_x\in\mathbb Z.
             </div>
             <p>将单粒子谱切分为一系列能量组。第 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> 组有 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">g_i</annotation></semantics></math></span> 个单粒子态，平均能量为 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϵ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\epsilon_i</annotation></semantics></math></span>，合计占据数为 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">n_i</annotation></semantics></math></span>。取每个 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">g_i</annotation></semantics></math></span> 足够大。把各组占据数组合对应的权重相加，即得 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false">(</mo><mi>E</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mo stretchy="false">{</mo><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false">}</mo></mrow></msub><mi>W</mi><mo stretchy="false">(</mo><mo stretchy="false">{</mo><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false">}</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Gamma(E)=\sum_{\{n_i\}}W(\{n_i\})</annotation></semantics></math></span>。</p>
 
+            <details class="lecture-proof" open>
+              <summary>能量组的宽度怎样选？</summary>
+              <p>组宽要大于典型能级间距，让每组有足够多的态，又要小到组内的平均占据数变化很少，才能用一个代表能量计算整组的贡献。这里的组宽用于划分单粒子能谱，微正则能量壳则限制整个系统的总能量。</p>
+              <p>若一组中各态的能量与代表值最多相差 δ，该组有 n 个粒子时，用代表值估算组能量的误差至多为 nδ。低温费米面附近的占据变化很快，需要更细的分组。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-28">
             <div class="source-page-heading">
@@ -751,6 +836,11 @@ p_x=\frac{2\pi\hbar}{L}m_x,\qquad m_x\in\mathbb Z.
             <p>对玻色子，用竖线标出某个态的起点、圆点表示属于它的粒子。原讲义给出的排列示意如下，第一位必须是一条竖线，圆点归到其左边最近的竖线。</p>
             <pre class="occupation-example" aria-label="玻色子分配示意">|·····|··|······||·|···</pre>
 
+            <details class="lecture-proof" open>
+              <summary>为什么组内相乘、组间方案相加？</summary>
+              <p>固定每组总粒子数之后，第一组的每一种排法都可以配上第二组的任一排法。因此两组各有 3 和 4 种排法时，这一宏观分配贡献 12 个微观态。</p>
+              <p>另一组满足相同总粒子数和总能量约束的分配若贡献 5 个态，两种分配合计就是 17 个态。等权假设下，第一种分配的概率是 12/17。由此可以区分总态数、指定分配的权重和它的概率。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-30">
             <div class="source-page-heading">
@@ -837,6 +927,11 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
             </div>
             <p>微正则系综的熵为 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msub><mi>k</mi><mi>B</mi></msub><mi>ln</mi><mo>⁡</mo><mi mathvariant="normal">Γ</mi><mo stretchy="false">(</mo><mi>E</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>k</mi><mi>B</mi></msub><mi>ln</mi><mo>⁡</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><msub><mo>∑</mo><mrow><mo stretchy="false">{</mo><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false">}</mo></mrow></msub><mi>W</mi><mo stretchy="false">(</mo><mo stretchy="false">{</mo><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false">}</mo><mo stretchy="false">)</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo></mrow><annotation encoding="application/x-tex">S=k_B\ln\Gamma(E)=k_B\ln\bigl[\sum_{\{n_i\}}W(\{n_i\})\bigr]</annotation></semantics></math></span>。接下来求其中权重最大的占据数组合。</p>
 
+            <details class="lecture-proof" open>
+              <summary>为什么求最大项能近似整个求和？</summary>
+              <p>设满足约束的分配共有 M 种，最大权重为 Wₘₐₓ。则 Wₘₐₓ ≤ Ω ≤ M Wₘₐₓ。取对数后，精确熵与 k ln Wₘₐₓ 的差介于 0 和 k ln M 之间。</p>
+              <p>例如固定组数 K，每组占据数最多有 N + 1 种取值，所以 M ≤ (N + 1)ᴷ。此时每个粒子的熵误差至多为 kK ln(N + 1)/N，在热力学极限趋于零。若分组数也随 N 增长，需要重新检查这个估计。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-32">
             <div class="source-page-heading">
@@ -867,6 +962,11 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
             <div class="study-note">
               <p><strong>为什么先取对数？</strong> 态数 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> 是各组计数的乘积，取对数后变成求和。对数严格递增，所以最大化 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ln</mi><mo>⁡</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">\ln W</annotation></semantics></math></span> 和最大化 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> 会找到同一组占据数。下面的 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><msub><mi>n</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\delta n_i</annotation></semantics></math></span> 表示试着微调第 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> 组的粒子数。</p>
             </div>
+            <details class="lecture-proof" open>
+              <summary>约束极值为什么给出最大值？</summary>
+              <p>对一组含 g 个态、n 个粒子的费米计数取对数。斯特林近似下，与 n 有关的两项为 −n ln n − (g−n) ln(g−n)。一阶导数是 ln[(g−n)/n]，二阶导数为 −1/n − 1/(g−n)，在内部严格小于零。</p>
+              <p>粒子数和能量约束都是线性的，不改变二阶导数。把一阶导数等于 α + βε 的条件指数化，便得到 g−n = n exp(α + βε)。移项后分母中的加一来自空态数 g−n。近似需要 n 和 g−n 都足够大。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-33">
             <div class="source-page-heading">
@@ -885,6 +985,11 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
             <p>从 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi mathvariant="bold">p</mi></msub><msub><mi>ϵ</mi><mi mathvariant="bold">p</mi></msub><msub><mover accent="true"><mi>n</mi><mo>ˉ</mo></mover><mi mathvariant="bold">p</mi></msub><mo>=</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">\sum_{\mathbf p}\epsilon_{\mathbf p}\bar n_{\mathbf p}=E</annotation></semantics></math></span> 与 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi mathvariant="bold">p</mi></msub><msub><mover accent="true"><mi>n</mi><mo>ˉ</mo></mover><mi mathvariant="bold">p</mi></msub><mo>=</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">\sum_{\mathbf p}\bar n_{\mathbf p}=N</annotation></semantics></math></span> 确定两个乘子，这样可以继续计算各可观测量。讲义要求识别两个乘子。驻值处在固定体积下有 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">d</mi><mi>S</mi><mo>=</mo><msub><mi>k</mi><mi>B</mi></msub><mo stretchy="false">(</mo><mi>α</mi><mtext> </mtext><mi mathvariant="normal">d</mi><mi>N</mi><mo>+</mo><mi>β</mi><mtext> </mtext><mi mathvariant="normal">d</mi><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\dif S=k_B(\alpha\,\dif N+\beta\,\dif E)</annotation></semantics></math></span>，与 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">d</mi><mi>S</mi><mo>=</mo><mo stretchy="false">(</mo><mi mathvariant="normal">d</mi><mi>E</mi><mo>−</mo><mi>μ</mi><mtext> </mtext><mi mathvariant="normal">d</mi><mi>N</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\dif S=(\dif E-\mu\,\dif N)/T</annotation></semantics></math></span> 比较得到 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\beta=1/(k_BT)</annotation></semantics></math></span>、<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mo>−</mo><mi>β</mi><mi>μ</mi></mrow><annotation encoding="application/x-tex">\alpha=-\beta\mu</annotation></semantics></math></span>。</p>
             <p>另一道思考题是玻色、费米分布怎样回到经典的玻尔兹曼分布。高温、低密度使各态平均占据数很小，若 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>α</mi><mo>+</mo><mi>β</mi><msub><mi>ϵ</mi><mi mathvariant="bold">p</mi></msub></mrow></msup><mo>≫</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e^{\alpha+\beta\epsilon_{\mathbf p}}\gg1</annotation></semantics></math></span>，分母的 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\pm1</annotation></semantics></math></span> 都可忽略，于是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>n</mi><mo>ˉ</mo></mover><mi mathvariant="bold">p</mi></msub><mo>≃</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>α</mi><mo>−</mo><mi>β</mi><msub><mi>ϵ</mi><mi mathvariant="bold">p</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">\bar n_{\mathbf p}\simeq e^{-\alpha-\beta\epsilon_{\mathbf p}}</annotation></semantics></math></span>。</p>
 
+            <details class="lecture-proof" open>
+              <summary>逐步解出玻色分布</summary>
+              <p>从组合数 (g+n−1)!/[n!(g−1)!] 出发。大组近似下，对数权重约为 (g+n) ln(g+n) − n ln n − g ln g。对 n 求导，两个常数项相消，得到 ln[(g+n)/n]。</p>
+              <p>令它等于 α + βε，得到 g+n = n exp(α+βε)。将 n 移到右边并除以 g，即得 n/g = 1/[exp(α+βε)−1]。二阶导数 1/(g+n)−1/n 小于零。这里采用大数近似，单个基态发生宏观占据时应单独处理。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-34">
             <div class="source-page-heading">
@@ -895,6 +1000,11 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
             <div class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mo>=</mo><mfrac><mrow><mn>20</mn><mo stretchy="false">!</mo></mrow><mrow><mn>14</mn><mo stretchy="false">!</mo><mtext> </mtext><mn>6</mn><mo stretchy="false">!</mo></mrow></mfrac><mtext> </mtext><msup><mn>4</mn><mn>6</mn></msup><mo>=</mo><mn>158,760,960</mn><mo>∼</mo><msup><mn>10</mn><mn>8</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">M=\frac{20!}{14!\,6!}\,4^6=158{,}760{,}960\sim10^8.</annotation></semantics></math></span></div>
             <p>若进一步假定各错法等可能、学生之间独立，则以第一个学生的错法为基准，另外两人都与之相同的条件概率为 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">M^{-2}</annotation></semantics></math></span>。实际测验中各错项有不同吸引力，计算值取决于所用假设。</p>
 
+            <details class="lecture-proof" open>
+              <summary>把错题的概率算到数量级</summary>
+              <p>先选出错的 6 题，有 38 760 种选法。每题有 4 个错项，因此答错的具体方式共有 38 760 × 4⁶ = 158 760 960 种。首位同学的答案可以任意，后两人各需独立匹配一次。</p>
+              <p>在上述等概率模型中，三人完全相同的条件概率约为 3.97 × 10⁻¹⁷。若只要求错题题号相同，就只需匹配两次题号集合，概率约为 6.66 × 10⁻¹⁰。两种事件相差一个 4¹² 的因子。</p>
+            </details>
           </div>
         </section>
 
@@ -947,6 +1057,11 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
             </ol>
             <p>另一道思考题是比较玻色子与玻尔兹曼粒子。对玻色子，单组因子为 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>g</mi><mi>i</mi></msub><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>⋯</mo><mo stretchy="false">(</mo><msub><mi>g</mi><mi>i</mi></msub><mo>+</mo><msub><mi>n</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false">!</mo></mrow><annotation encoding="application/x-tex">g_i(g_i+1)\cdots(g_i+n_i-1)/n_i!</annotation></semantics></math></span>。当组内每态的平均占据很低时，<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub><mi mathvariant="normal">/</mi><msub><mi>g</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">n_i/g_i</annotation></semantics></math></span> 很小，计数的主导项回到玻尔兹曼近似。</p>
 
+            <details class="lecture-proof" open>
+              <summary>按讲义的四种情况检查多项式系数</summary>
+              <p>先把 N 个不同标签排成一列，按各组预定人数切段。每组一人时共有 N! 种。只有最后一组含 r 人时，内部 r! 种顺序对应同一组成员，所以除以 r!。若最后两组分别含 r、s 人，则要除以 r!s!。</p>
+              <p>推广到任意组数就得到 N!/∏ᵢ nᵢ!，空组用 0! = 1。比如 5 人分进人数为 2、2、1 的三个指定组，结果为 30。还可以先选两人，再从剩下三人中选两人，得到 10 × 3 = 30。</p>
+            </details>
           </div>
           <h3>4.5.3 练习 · 最概然分布</h3>
           <div class="source-page" id="pdf-page-35-2">
@@ -965,6 +1080,11 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
               <p class="formula-reading">一组有 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">g_i</annotation></semantics></math></span> 个态，所以单态平均数是组的平均粒子数除以 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">g_i</annotation></semantics></math></span>。</p>
             </figure>
 
+            <details class="lecture-proof" open>
+              <summary>从三种计数看经典极限</summary>
+              <p>以玻尔兹曼组权重 gⁿ/n! 为基准，将玻色组合数的分子逐项展开，得到额外因子 ∏ⱼ(1+j/g)，费米组合数则给出 ∏ⱼ(1−j/g)。这里 j 从 0 到 n−1，费米情形取 n ≤ g。</p>
+              <p>取对数并对 j/g 作一阶展开，改变量约为 ±n(n−1)/(2g)。按每个粒子平均，修正量约为 ±(n−1)/(2g)。这说明低占据极限下，三种计数给出的每粒子对数权重趋于一致。</p>
+            </details>
           </div>
           <h3>4.5.4 热力学</h3>
           <div class="source-page" id="pdf-page-35-3">
@@ -1014,6 +1134,11 @@ E&amp;=e^{-\alpha}\sum_i g_i\epsilon_i e^{-\beta\epsilon_i}\\
               <img src="assets/quantum-momentum-shell.png" width="1199" height="632" loading="lazy" alt="动量大小的概率密度从零上升，在无量纲动量为 1 时达到峰值，随后下降。">
               <figcaption><strong>为什么动量大小的分布从零开始？</strong>单个动量态的玻尔兹曼权重随动量增大而减小，但球壳中可用的态数随球壳面积增大。两者相乘后，最可能的动量大小出现在非零处。</figcaption>
             </figure>
+            <details class="lecture-proof" open>
+              <summary>用两个高斯积分的比值算平均能量</summary>
+              <p>令 I₂ 和 I₄ 分别是含 p² 与 p⁴ 的径向积分，指数均为 −cp²，c = β/(2m)。粒子数积分含 I₂，能量积分还要乘以 p²/(2m)，因此 U/N = I₄/(2mI₂)。</p>
+              <p>由 I₄ = −dI₂/dc 和 I₂ 正比于 c 的 −3/2 次方，得到 I₄/I₂ = 3/(2c)。于是 U/N = 3/(4mc) = 3kT/2。体积、角积分和逸度因子在相除时都约去了。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-37">
             <div class="source-page-heading">
@@ -1032,6 +1157,11 @@ E&amp;=e^{-\alpha}\sum_i g_i\epsilon_i e^{-\beta\epsilon_i}\\
             <p><strong>译注。</strong> 原讲义在熵的推导中略去了斯特林公式的 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><msub><mover accent="true"><mi>n</mi><mo>ˉ</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">+\bar n_i</annotation></semantics></math></span>，所以写成了 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mi>N</mi><mo>+</mo><mi>β</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">\alpha N+\beta E</annotation></semantics></math></span>。这里保留合计 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">+N</annotation></semantics></math></span> 的贡献，使结果和经典单原子理想气体的熵一致。</p>
             <p>比较经典能量 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>3</mn><mi>N</mi><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">E=3Nk_BT/2</annotation></semantics></math></span> 与上式的 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>3</mn><mi>N</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>β</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">E=3N/(2\beta)</annotation></semantics></math></span>，得到 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\beta=1/(k_BT)</annotation></semantics></math></span>。讲义另问如何识别 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span>。第 3.5 节给出 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi><mi>ln</mi><mo>⁡</mo><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mi>N</mi><mi mathvariant="normal">/</mi><mi>V</mi><mo stretchy="false">)</mo><msup><mi>λ</mi><mn>3</mn></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\mu=k_BT\ln[(N/V)\lambda^3]</annotation></semantics></math></span>，而粒子数公式给出 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>N</mi><mi mathvariant="normal">/</mi><mi>V</mi><mo stretchy="false">)</mo><msup><mi>λ</mi><mn>3</mn></msup><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>α</mi></mrow></msup></mrow><annotation encoding="application/x-tex">(N/V)\lambda^3=e^{-\alpha}</annotation></semantics></math></span>，故 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mo>−</mo><mi>β</mi><mi>μ</mi></mrow><annotation encoding="application/x-tex">\alpha=-\beta\mu</annotation></semantics></math></span>。</p>
 
+            <details class="lecture-proof" open>
+              <summary>保留斯特林公式中的线性项</summary>
+              <p>从 ln(n!) ≈ n ln n − n 得到每组的熵贡献约为 k[n ln(g/n) + n]。代入 ln(g/n) = α + βε，逐组相加得到 S/k = αN + βU + N。</p>
+              <p>在固定 U、V 下，温度随 N 变化。用 T = 2U/(3Nk) 代回熵，热波长的三次方随 N 的 3/2 次方变化。因此对 N 求导时，对数项贡献的 −5/2 恰好抵消常数 5/2，留下 (∂S/∂N)<sub>U,V</sub> = kα = −μ/T。</p>
+            </details>
           </div>
         </section>
 
@@ -1114,6 +1244,11 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
               \end{aligned}</annotation></semantics></math></span></div>
               <p>玻色求和允许任意占据，费米求和在 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 截止。下标 1 表示这里只算了一个单粒子态。</p>
             </div>
+            <details class="lecture-proof" open>
+              <summary>直接对单态求和得到平均占据数</summary>
+              <p>设 x = z exp(−βε)。若单态配分因子为 F(x) = ∑ₙ xⁿ，则每一项的概率为 xⁿ/F。对各项乘上 n 并相加，得到平均占据数 xF′(x)/F(x)。</p>
+              <p>费米态只有 n = 0、1，故 F = 1+x，平均为 x/(1+x)。玻色态允许所有非负整数，故 F = 1/(1−x)，平均为 x/(1−x)，要求 x 小于 1。这也解释了有限系统中玻色化学势必须低于最低单粒子能量。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-40">
             <div class="source-page-heading">
@@ -1150,6 +1285,11 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
             \end{aligned}</annotation></semantics></math></span></div>
             <p>在给定温度下消去 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>，得到压强与平均密度之间的物态方程。</p>
 
+            <details class="lecture-proof" open>
+              <summary>消去化学势具体要做什么？</summary>
+              <p>给定温度和数密度时，先把数密度积分当成关于 μ 的方程。对费米气体，μ 增大时各态平均占据数增大，因此可以逐步调节 μ，直到积分给出的密度与给定值一致。再把同一个 μ 代入压强积分。</p>
+              <p>稀薄时令 x = z exp[−βp²/(2m)]，近似 ln(1+x) ≈ x 且 x/(1+x) ≈ x。此时 P/(kT) 和平均粒子数密度的积分相同，直接恢复理想气体物态方程。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-41">
             <div class="source-page-heading">
@@ -1181,6 +1321,11 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
               <img src="assets/quantum-condensate-fraction.png" width="1199" height="632" loading="lazy" alt="低于临界温度时，最低能态比例从 1 降至零，激发态比例从零升至 1。超过临界温度后，最低态没有宏观占据。">
               <figcaption><strong>降到临界温度以下，最低态开始占据有限比例</strong>图示适用于固定密度、热力学极限下的三维均匀理想玻色气体。低于临界温度时，激发态所占比例为归一化温度的 3/2 次方，其余粒子进入最低能态。</figcaption>
             </figure>
+            <details class="lecture-proof" open>
+              <summary>为什么基态对密度和压强的贡献不同？</summary>
+              <p>能量零点取在基态，令 z 从下方趋近 1。基态平均占据数为 z/(1−z)。要让它随体积 V 成正比，1−z 就要按 1/V 的量级缩小。此时基态对粒子数密度的贡献可保持有限。</p>
+              <p>基态对 P/(kT) 的贡献却是 −ln(1−z)/V，仅按 ln V/V 的量级变化，极限为零。直接把整个求和换成积分会丢掉这个单独动量点对粒子数的贡献。基态能量取零时，它对动能也没有贡献。</p>
+            </details>
           </div>
           <h3>4.6.3 内能</h3>
           <div class="source-page" id="pdf-page-41-2">
@@ -1199,6 +1344,11 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
             \end{aligned}</annotation></semantics></math></span></div>
             <p>导数中固定的是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>β</mi><mi>μ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">z=e^{\beta\mu}</annotation></semantics></math></span>。若固定 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span> 求导，还会对 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>β</mi><mi>μ</mi><mi>N</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{\beta\mu N}</annotation></semantics></math></span> 求导。若想用 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>N</mi><mo>ˉ</mo></mover><mo separator="true">,</mo><mi>V</mi><mo separator="true">,</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">\bar N,V,T</annotation></semantics></math></span> 表示能量密度 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>U</mi><mi mathvariant="normal">/</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">u=U/V</annotation></semantics></math></span>，还须先用粒子数方程消去 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>。</p>
 
+            <details class="lecture-proof" open>
+              <summary>求导时固定逸度和固定化学势有什么区别？</summary>
+              <p>巨配分函数里每项的权重可写成 zᴺ exp(−βE)。固定 z 对 β 求负导数时只带下 E，除以巨配分函数便得到 U。若固定 μ，把同一项写为 exp[−β(E−μN)]，此时带下的是 E−μN。</p>
+              <p>因此固定 μ 的负对数导数等于 U−μ⟨N⟩。要恢复内能，需再加上 μ⟨N⟩。对给定平均粒子数的问题，最后仍要利用粒子数方程确定 μ。</p>
+            </details>
           </div>
         </section>
 
@@ -1252,6 +1402,11 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
             Q_N^{\rm B/F}=\Tr_{\rm lab}(\Pi_{\rm B/F}e^{-\beta\hat K}) .</annotation></semantics></math></span></div>
             <p>等价地，也可对每个物理对称态或反对称态只计一次，求 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msub><mpadded><mo stretchy="false">⟨</mo><msub><mi mathvariant="normal">Φ</mi><mi mathvariant="bold">p</mi></msub><mi mathvariant="normal">∣</mi></mpadded><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><mover accent="true"><mi>K</mi><mo>^</mo></mover></mrow></msup><mpadded><mi mathvariant="normal">∣</mi><msub><mi mathvariant="normal">Φ</mi><mi mathvariant="bold">p</mi></msub><mo stretchy="false">⟩</mo></mpadded></mrow><annotation encoding="application/x-tex">\sum_{\rm states}\bra{\Phi_{\mathbf p}}e^{-\beta\hat K}\ket{\Phi_{\mathbf p}}</annotation></semantics></math></span>。每个动量求和的连续近似给出 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi mathvariant="normal">/</mi><msup><mi>h</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">V/h^3</annotation></semantics></math></span>，而平面波乘积的归一化给出 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>V</mi><mrow><mo>−</mo><mi>N</mi></mrow></msup></mrow><annotation encoding="application/x-tex">V^{-N}</annotation></semantics></math></span>。两者相消后留下 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><msup><mi>h</mi><mrow><mn>3</mn><mi>N</mi></mrow></msup></mrow><annotation encoding="application/x-tex">1/h^{3N}</annotation></semantics></math></span>。</p>
 
+            <details class="lecture-proof" open>
+              <summary>两粒子投影怎样处理重复轨道？</summary>
+              <p>令 P 交换两粒子，在有标签的乘积空间里，对称与反对称投影分别为 (I+P)/2 和 (I−P)/2。因为 P² = I，两个投影各自平方后仍等于自身，且二者相乘为零。</p>
+              <p>若轨道 a、b 不同，有序对 (a,b) 与 (b,a) 各向投影的迹贡献 1/2，合计为 1。若两个轨道相同，交换后原态不变，对称投影贡献 1，反对称投影贡献 0。这说明重复轨道必须连同交换项一起计数。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-44">
             <div class="source-page-heading">
@@ -1275,6 +1430,11 @@ f(\mathbf R)
 \end{aligned}</annotation></semantics></math></span></div>
             <p>其中指数用的是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℏ</mi></mrow><annotation encoding="application/x-tex">\hbar</annotation></semantics></math></span>，与平面波的约定一致。</p>
 
+            <details class="lecture-proof" open>
+              <summary>从两个排列求和化成一个</summary>
+              <p>模平方中，波函数及其复共轭各带一个排列，记为 P 和 Q。将积分变量统一重排，使其中一项回到原顺序，另一项只依赖相对排列 P⁻¹Q。积分区间和自由动能在这种重排下不变。</p>
+              <p>固定相对排列 R 后，任选 P 便唯一确定 Q = PR。因此每个 R 恰好出现 N! 次。费米子的符号也只依赖 R，因为 P 的符号平方为 1。这个重复因子约去波函数模平方中的归一化因子。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-45">
             <div class="source-page-heading">
@@ -1319,6 +1479,11 @@ Q_N&amp;\simeq \frac1{N!h^{3N}}
               <img src="assets/quantum-exchange-decay.png" width="1207" height="667" loading="lazy" alt="横轴为粒子间距除以热波长。热核比和它的平方都随距离衰减，平方衰减更快。">
               <figcaption><strong>距离变大，交换修正迅速减弱</strong>当两粒子相距一个热德布罗意波长时，两体交换项的大小已降到约 0.002。</figcaption>
             </figure>
+            <details class="lecture-proof" open>
+              <summary>三个粒子逐项检查置换展开</summary>
+              <p>三个标签共有 6 种排列。恒等排列贡献 1。三种两两交换分别贡献 ±f₁₂²、±f₁₃²、±f₂₃²。剩下两种是方向相反的三循环，各贡献 f₁₂f₂₃f₃₁。</p>
+              <p>三循环可以拆成两次交换，故对费米子也是正号。若把互不相同的三个标签作为无序集合求和，每组要计入两个方向。恒等项单独保留时，位置积分给出 Vᴺ，动量积分给出热波长因子，最终得到 (V/λ³)ᴺ/N!。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-46">
             <div class="source-page-heading">
@@ -1343,6 +1508,11 @@ Q_N&amp;\simeq \frac1{N!h^{3N}}
             +\sum_{i&lt;j}\widetilde v_{ij}^{\,\pm}\right)\right].</annotation></semantics></math></span></div>
             <p>玻色情况下有效势类似吸引势，费米情况下类似排斥势。这两项是交换对称性对计数的影响，因而即使没有真实的粒子间势也会产生。</p>
 
+            <details class="lecture-proof" open>
+              <summary>把两体统计势近似用到哪里为止？</summary>
+              <p>展开所有粒子对因子的乘积，常数项和只选一个粒子对的项恰好复现恒等排列与单次交换。继续相乘会出现多个因子的乘积，其中有些粒子对共享标签，不能直接代表完整的置换求和。</p>
+              <p>对两个粒子，距离为零时 f = 1，玻色因子为 2，统计势为 −kT ln 2。相同自旋费米子的因子为 0，统计势趋于正无穷。距离远大于 λ 时，两种势都趋于零。多粒子稀薄近似需留意更长的交换循环。</p>
+            </details>
           </div>
         </section>
 
@@ -1367,6 +1537,11 @@ Q_N&amp;\simeq \frac1{N!h^{3N}}
               <li>证明理想玻尔兹曼气体的平均占据数 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>n</mi><mo>ˉ</mo></mover><mi mathvariant="bold">p</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>α</mi><mo>−</mo><mi>β</mi><msub><mi>ϵ</mi><mi mathvariant="bold">p</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">\bar n_{\mathbf p}=e^{-\alpha-\beta\epsilon_{\mathbf p}}</annotation></semantics></math></span>。</li>
             </ol>
 
+            <details class="lecture-proof" open>
+              <summary>习题自检 · 迹的表象无关性</summary>
+              <p>按第 12 页的约定，O′ = T†OT。先证明 Tr(AB) = ∑ᵢⱼ Aᵢⱼ Bⱼᵢ = Tr(BA)，再把 T† 循环移到末尾，便有 Tr(O′) = Tr(OTT†) = Tr(O)。有限维时可直接交换求和顺序，无限维时需满足相应的迹类条件。</p>
+              <p>第一题可对照第 12 页的两次完备关系。第三、四题分别从玻色组权重和经典组权重出发，检查对数求导后得到的是 ln[(g+n)/n] 还是 ln(g/n)，再用相同的两个约束求解。</p>
+            </details>
           </div>
           <div class="source-page" id="pdf-page-47">
             <div class="source-page-heading">
@@ -1378,6 +1553,11 @@ Q_N&amp;\simeq \frac1{N!h^{3N}}
               <li>完成原讲义引用教材中的第 8.2 和 8.5 题。</li>
             </ol>
 
+            <details class="lecture-proof" open>
+              <summary>习题自检 · 参数求导的符号和系数</summary>
+              <p>取 c > 0。基本积分 I₀(c) = √π/(2√c)。每对 c 求一次导数，被积函数就多乘一次 −p²。因此第二次求导后负号相消，得到 I₂ = −I₀′ = √π/(4c<sup>3/2</sup>)，I₄ = I₀″ = 3√π/(8c<sup>5/2</sup>)。</p>
+              <p>另一个检查方法是代换 u = √c p。积分测度给出 1/√c，p 的每个幂次再给出相应的因子。讲义末尾对教材 8.2、8.5 仅列题号，题干需查对应教材。</p>
+            </details>
           </div>
         </section>
       </article>
