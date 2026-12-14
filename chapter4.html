@@ -123,6 +123,15 @@
               <p>正交意味着沿一个基矢投影时，其他方向的贡献都消失。归一把每个基矢的长度定为 1，投影所得的数就直接是展开系数。完备保证任意允许的态都能由这些基矢展开。</p>
               <p>例如只保留前两个正交归一基矢时，投影所得态的模平方是 |C₁|² + |C₂|²。若原态已归一而这个和只有 0.8，说明其余方向上还留有 0.2 的概率。离散基展开中的求和，在连续谱部分要换成积分。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 正交展开的误差</p>
+              <p>归一态 ψ 用前 M 个正交归一基矢的线性组合近似。证明使误差范数最小的系数唯一，并求最小误差平方。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>记 cᵢ = ⟨i∣ψ⟩，令 r = ψ − ∑ᵢ cᵢ∣i⟩，求和限于前 M 项。逐项投影得到 ⟨j∣r⟩ = 0。</p>
+                <p>对任意系数 aᵢ，误差平方为 ‖r‖² + ∑ᵢ ∣cᵢ−aᵢ∣²。第二项仅在每个 aᵢ = cᵢ 时为零。由正交性，最小值为 1 − ∑ᵢ ∣cᵢ∣²。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-6">
             <div class="source-page-heading">
@@ -148,6 +157,24 @@
               <p>内积取复共轭会交换左右两项。若 O 是自伴算符，则 ⟨ψ|Oψ⟩ 的复共轭等于 ⟨Oψ|ψ⟩，又等于 ⟨ψ|Oψ⟩，所以结果为实数。</p>
               <p>把归一化态按 O 的本征基展开，正交性消去交叉项，得到 ⟨O⟩ = ∑ₙ |Cₙ|² Oₙ。若测量值只能是 ±1，概率分别为 3/4 和 1/4，平均值为 1/2。单次测量仍只会给出 +1 或 −1。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 简并测量与涨落</p>
+              <p>观测量 A 只有两个不同本征值 a、b，对应投影 P、Q。对归一态 ψ 求方差，证明其上界并给出取等条件。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>令 p = ⟨P⟩。由 P+Q = I、PQ = 0 得 ⟨A⟩ = pa+(1−p)b，⟨A²⟩ = pa²+(1−p)b²。</p>
+                <p>相减得 Var(A) = (a−b)²p(1−p)。因 p(1−p) = 1/4−(p−1/2)²，上界为 (a−b)²/4，两本征子空间的总概率相等时达到。简并度不影响这一结论。</p>
+              </details>
+            </div>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 位置概率与归一化</p>
+              <p>一维波函数 ψ(x)=A exp(−κ∣x∣)，κ>0。求归一化常数、位置标准差及落在区间 [−L,L] 外的概率。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>选 A 为正实数。对两侧积分得 1 = 2A²/(2κ)，故 A = √κ。概率密度为偶函数，位置均值为零。</p>
+                <p>两次分部积分给出 ∫₀<sup>∞</sup> x² exp(−ax) dx = 2/a³。因此 ⟨x²⟩ = 4κ/(2κ)³，标准差为 1/(√2 κ)。两侧尾部积分为 exp(−2κL)，其中 L>0。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-7">
             <div class="source-page-heading">
@@ -174,6 +201,15 @@
               <p>取可微函数 ψ(x)。先乘 x 再求导会用到乘积法则，得到 p̂(xψ) = −iℏ(ψ + xψ′)。先求导再乘 x 则得到 xp̂ψ = −iℏxψ′。两项相减后只剩 iℏψ。</p>
               <p>因此 [x̂,p̂] = iℏI。不同方向上，求 x 导数时 y 是常数，所以 [ŷ,p̂ₓ] = 0。讲义中省略 ℏ 的式子可按 ℏ = 1 理解。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 正则对易与动力学</p>
+              <p>设 H=p²/(2m)+V(x)。从 [x,p]=iℏI 出发，证明 d⟨x⟩/dt=⟨p⟩/m 和 d⟨p⟩/dt=−⟨V′(x)⟩。假设边界项消失。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>对 ⟨ψ∣A∣ψ⟩ 求导，把薛定谔方程和其共轭分别代入两项，得 iℏ d⟨A⟩/dt = ⟨[A,H]⟩，这里 A 无显含时间。</p>
+                <p>用乘积法则得 [x,p²]=2iℏp。在位置表象把 [p,V] 作用于任意试探函数，含函数导数的项相消，剩 −iℏV′。分别代回即得两式。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-8">
             <div class="source-page-heading">
@@ -207,6 +243,15 @@
               <p>把 ψ(x,t) = C(t)φ(x) 代入含时方程。哈密顿量与时间无关时，分离后左侧 iℏC′/C 只依赖时间，右侧 (Hφ)/φ 只依赖位置。在两边有定义处，它们只能等于同一个常数 E。</p>
               <p>空间部分满足 Hφ = Eφ，时间部分给出 C(t) = C(0) exp(−iEt/ℏ)。将各个解叠加后，初态决定每一项的系数 Cₙ(0) = ⟨φₙ|ψ(0)⟩。若演化方程含有 |ψ|²ψ，代入两个解的和会出现交叉项，线性叠加一般就失效了。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 叠加态的时间演化</p>
+              <p>归一态初始为 a∣u⟩+b∣v⟩，两正交能量本征态的能量差为 Δ≠0。求回到初态的概率，并证明何时能演化为与初态正交的态。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>去掉公共相位，返回振幅为 ∣a∣²+∣b∣² exp(−iΔt/ℏ)。取模平方得 1−4∣a∣²∣b∣² sin²(Δt/2ℏ)。</p>
+                <p>两个非负权重之和为 1，乘积至多为 1/4。因此必须等权且相对相位为 π 的奇数倍。最早正交时刻为 πℏ/∣Δ∣。</p>
+              </details>
+            </div>
           </div>
           <h3>4.1.2 表象理论</h3>
           <div class="source-page" id="pdf-page-9">
@@ -244,6 +289,15 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
               <p>令 |χ⟩ = O|ψ⟩。在左边投影到第 n 个基矢，得到 χₙ = ∑ₘ Oₙₘ Cₘ。第二个下标 m 表示输入方向，第一个下标 n 表示输出方向。</p>
               <p>若 O 自伴，则 Oₙₘ = Oₘₙ*。对角元是实数，非对角元可以是复数。只有在选定的基把 O 对角化时，才可直接把它的对角元当作这一组基矢的本征值。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 厄米矩阵与能级混合</p>
+              <p>两态基中 H 的对角元为 Eₐ、Eᵦ，右上元为复数 v。求能谱，并求初态为第一基矢时能量的不确定度。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>自伴性要求左下元为 v*。令行列式 (Eₐ−E)(Eᵦ−E)−∣v∣² 为零，得 E± = (Eₐ+Eᵦ)/2 ± √[(Eₐ−Eᵦ)²/4+∣v∣²]。</p>
+                <p>第一基矢上 ⟨H⟩=Eₐ，而 ⟨H²⟩ 等于 H 作用后向量的模平方 Eₐ²+∣v∣²。故 ΔH=∣v∣。即使两对角元相同，非零耦合仍使能级分裂。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-11">
             <div class="source-page-heading">
@@ -268,6 +322,15 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
               <p>位置本征函数 δ(x−x′) 的含义由积分规定。用 x 乘它与用 x′ 乘它效果相同，因为积分只抽取 x = x′ 处的值。连续基的正交关系用 δ 函数代替离散的克罗内克符号。</p>
               <p>在位置表象中，动量的矩阵元是 ⟨x|p̂|x′⟩ = −iℏ ∂ₓδ(x−x′)。乘上 ψ(x′) 并对 x′ 积分，先利用 δ 函数还原 ψ(x)，再对 x 求导，便得到 −iℏψ′(x)。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 位置与动量表象</p>
+              <p>取傅里叶核 exp(−ipx/ℏ)/√(2πℏ)。证明动量表象中位置算符为 iℏ∂/∂p，并求空间平移 ψ(x−a) 对动量概率密度的影响。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>在积分号内对核求 p 导数，得到 −ix/ℏ 乘原核。乘 iℏ 后正好给出 xψ 的傅里叶变换，故位置算符具有题述形式。</p>
+                <p>在平移后的积分中令 y=x−a，提出相位 exp(−ipa/ℏ)。其模为 1，所以动量概率密度逐点保持不变。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-12">
             <div class="source-page-heading">
@@ -310,6 +373,15 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
             <div class="study-note">
               <p><strong>记住乘法顺序。</strong> 把右矢想成列向量，左矢想成对应的共轭行向量。行乘列得到一个数，列乘行得到矩阵。下一页的单位算符就是把后一种乘积加起来。</p>
             </div>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 外积算符</p>
+              <p>归一态 u、v 的内积为 c=⟨u∣v⟩，∣c∣小于 1。构造投影到二者张成空间的正交投影算符，并证明其幂等性。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>从 v 中减去 c u，所得向量与 u 正交，模平方为 1−∣c∣²。令 w=(v−cu)/√(1−∣c∣²)。</p>
+                <p>取 P=∣u⟩⟨u∣+∣w⟩⟨w∣。两项自伴，平方各等于自身，交叉乘积为零，故 P†=P 且 P²=P。它保持 u、w 并消去正交补，像空间正是题设空间。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-14">
             <div class="source-page-heading">
@@ -340,6 +412,15 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
               <p>令 P = ∑ₖ |φₖ⟩⟨φₖ|。在第 n 行、第 m 列，P 的矩阵元是 ∑ₖ δₙₖ δₖₘ。只有 k = n 和 k = m 同时成立才有贡献，因此结果为 δₙₘ。</p>
               <p>这恰好是单位矩阵。若颠倒左右顺序，把每项写成 ⟨φₖ|φₖ⟩，每一项都等于数字 1。在 d 维空间里这样相加得到 d，也就是单位算符的迹。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 完备性与跃迁强度</p>
+              <p>给定厄米算符 A 和一组完备正交归一态。证明在基矢 ∣n⟩ 上，A 的方差等于所有 m≠n 的矩阵元 ∣⟨m∣A∣n⟩∣² 之和。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>在 ⟨n∣A²∣n⟩ 的两个 A 之间插入单位算符。利用自伴性，每个乘积化成矩阵元的模平方。</p>
+                <p>其中 m=n 的一项恰为 ⟨A⟩²，扣除便得到所求。方差为零等价于 A∣n⟩ 在其余方向的分量全部为零。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-15">
             <div class="source-page-heading">
@@ -360,6 +441,15 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
 \end{aligned}</annotation></semantics></math></span></div>
             <p><strong>原讲义思考题。</strong> 不用狄拉克记号怎样定义单位算符？量子力学与统计力学的研究难点各是什么？第一个问题可用 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>I</mi><mo>^</mo></mover><mi>ψ</mi><mo>=</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\hat I\psi=\psi</annotation></semantics></math></span> 回答。第二个问题可比较求解微观动力学和确定宏观条件下的统计权重。</p>
 
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 不相容观测量</p>
+              <p>证明若两个厄米算符 A、B 有共同的完备本征基，则它们对易。再证明当 A 无简并且两者对易时，A 的每个本征矢也是 B 的本征矢。假设空间有限维。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>在共同本征矢上，AB 和 BA 都给出两个本征值的乘积乘原矢量。利用完备性和线性，这一等式可推广到任意向量。</p>
+                <p>反过来若 A∣n⟩=aₙ∣n⟩，则 AB∣n⟩=BA∣n⟩=aₙB∣n⟩。无简并时这个本征空间只有一个方向，故 B∣n⟩=bₙ∣n⟩，也包括 bₙ 为零的情况。</p>
+              </details>
+            </div>
           </div>
         </section>
 
@@ -412,6 +502,15 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
               <p>能量本征态展开中，交叉项带有相位 exp[i(Eₙ−Eₘ)t/ℏ]。记频率差为 ω，在时长 τ 内该因子的平均为 (exp(iωτ)−1)/(iωτ)。当 |ω|τ 很大时，平均值的模至多为 2/(|ω|τ)。</p>
               <p>若两个基矢能量相同，因子始终为 1，时间平均无法消去这种相干性。对角项的大小也不会自动变成相等。因此讲义把壳内等权和平均后的非对角项消失列作统计假设。能量窗要比宏观能量尺度窄，同时能包含许多微观态。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 有限时间平均</p>
+              <p>能量为 Eₙ 的本征态在初态中的振幅为 cₙ。求密度矩阵元在 [0,τ] 的平均，证明长时间极限保留哪些相干项。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>令 ω=(Eₙ−Eₘ)/ℏ。演化后矩阵元为 cₙcₘ* exp(−iωt)。对非零 ω 积分再除以 τ，得到 cₙcₘ*[1−exp(−iωτ)]/(iωτ)。</p>
+                <p>模不超过 2∣cₙcₘ∣/(∣ω∣τ)，故极限为零。若能量相同，直接积分常数得 cₙcₘ*。因此简并子空间内仍可有相干，对角概率也保留初值。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-17">
             <div class="source-page-heading">
@@ -424,6 +523,15 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
             <p>原讲义以与外界可能发生的微弱相互作用来说明等概率假设的动机，并引用教材第 171 页。这样理解时，<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><msub><mi>C</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{C_n(t)\}</annotation></semantics></math></span> 的有效演化包含环境自由度的影响，<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><msubsup><mi>C</mi><mi>n</mi><mo>∗</mo></msubsup><msub><mi>C</mi><mi>m</mi></msub></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\overline{C_n^*C_m}</annotation></semantics></math></span> 概括微观时间平均与环境作用。这是一种解释动机，微正则等权仍是本节采用的假设。</p>
             <p>讲义强调，统计力学的假设与微观动力学的联系更直接。除了说明热力学规律，还可以针对给定物质用其微观模型计算热力学函数。</p>
 
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 平衡与等概率假设</p>
+              <p>构造一个与时间无关、但在含两个不同能量本征态的能量壳中不等权的密度算符。证明它满足平衡演化条件，并比较其熵与等权熵。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>取 ρ=p∣a⟩⟨a∣+(1−p)∣b⟩⟨b∣，其中 0＜p＜1 且 p≠1/2，壳内仅有这两态。各投影均与 H 对易，所以 iℏρ̇=[H,ρ]=0。</p>
+                <p>熵除以 k 为 −p ln p−(1−p)ln(1−p)。一阶导数为 ln[(1−p)/p]，二阶导数严格为负。唯一最大值为 ln 2，故定态条件本身推不出等权。</p>
+              </details>
+            </div>
           </div>
           <h3>4.2.2 密度矩阵</h3>
           <div class="source-page" id="pdf-page-18">
@@ -474,6 +582,24 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
               <p>设第 a 种制备方案以概率 pₐ 产生归一化态 |ψₐ⟩。把投影加权求和，ρ = ∑ₐ pₐ |ψₐ⟩⟨ψₐ|。这些态可以彼此不正交。每个投影的迹为 1，所以 Tr ρ = ∑ₐ pₐ = 1。</p>
               <p>任取 |v⟩，都有 ⟨v|ρ|v⟩ = ∑ₐ pₐ |⟨v|ψₐ⟩|² ≥ 0。再用完备关系展开 Tr(ρO)，得到 ∑ₐ pₐ ⟨ψₐ|O|ψₐ⟩。这样，制备概率和每种制备中的量子期望值就合并成了同一个迹。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 非正交混合态</p>
+              <p>以概率 p 和 1−p 分别制备归一态 u、v。设 s=∣⟨u∣v⟩∣²。求纯度 Tr(ρ²)，并判定何时为纯态。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>写 ρ=pPᵤ+(1−p)Pᵥ。投影平方的迹为 1，两个交叉乘积的迹都为 s。</p>
+                <p>展开得到 Tr(ρ²)=1−2p(1−p)(1−s)。当且仅当只选一种制备，或 s=1 即两态仅差整体相位时，纯度为 1。</p>
+              </details>
+            </div>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 相干性与测量相位</p>
+              <p>两态基下密度矩阵的对角元为 p、1−p，右上元为 c。由正性求 c 的限制，并求投影到 (∣a⟩+exp(iφ)∣b⟩)/√2 的最大概率。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>厄米性给出左下元 c*。迹为 1，两个本征值非负要求行列式 p(1−p)−∣c∣² ≥ 0，且 p 在 0 到 1 之间。</p>
+                <p>把目标矢量代入密度矩阵的二次型，得到概率 1/2+Re[c exp(iφ)]。选择 φ 抵消 c 的相位，最大值为 1/2+∣c∣。若 c=0，所有相位给出相同概率。</p>
+              </details>
+            </div>
           </div>
         </section>
 
@@ -522,6 +648,15 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
               <p>壳内的本征矢经过投影 P 后保持原样，壳外的变成零。因此 P² = P，Tr P 就是壳内态数 Ω。把 P 除以 Ω 后得到 ρ，每个非零本征值都是 1/Ω。</p>
               <p>代入熵公式 −k Tr(ρ ln ρ)，壳内 Ω 项之和为 −kΩ(1/Ω) ln(1/Ω) = k ln Ω。壳外按极限 0 ln 0 = 0 处理。若窗口一个态也没有，便无法归一化。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 微正则子系统</p>
+              <p>两个弱耦合系统总能量固定为 E，允许的分能方式离散。已知双方态数 Ωₐ、Ωᵦ，求 A 取得能量 e 的概率，并证明平滑近似下最概然分能的内部驻点满足温度相等。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>分能为 e 时可配对的态数为 W(e)=Ωₐ(e)Ωᵦ(E−e)。微正则等权给出 P(e)=W(e)/∑ᵤW(u)。</p>
+                <p>令 k ln W=Sₐ(e)+Sᵦ(E−e)，求导为 1/Tₐ−1/Tᵦ。驻点两温度相等。若热容均为正，二阶导数为 −1/(Tₐ²Cₐ)−1/(Tᵦ²Cᵦ)，故为极大值。</p>
+              </details>
+            </div>
           </div>
           <h3>4.3.2 正则系综</h3>
           <div class="source-page" id="pdf-page-20">
@@ -552,6 +687,15 @@ Q_N(V,T)&amp;=\Tr_N\hat\rho=\Tr_N e^{-\beta\hat H}\\
             </figure>
             <p>对宏观系统而言，按本征态计数与只按不同本征值计数可能相差很大。一般可观测量的平均是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>O</mi><msub><mo stretchy="false">⟩</mo><mi>N</mi></msub><mo>=</mo><msubsup><mi>Q</mi><mi>N</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msub><mrow><mi mathvariant="normal">Tr</mi><mo>⁡</mo></mrow><mi>N</mi></msub><mo stretchy="false">(</mo><mover accent="true"><mi>O</mi><mo>^</mo></mover><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><mover accent="true"><mi>H</mi><mo>^</mo></mover></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\langle O\rangle_N=Q_N^{-1}\Tr_N(\hat Oe^{-\beta\hat H})</annotation></semantics></math></span>。</p>
 
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 正则能量涨落</p>
+              <p>对能谱不随温度变化的正则系统，从配分函数出发证明能量方差与定容热容的关系，并说明热容的符号。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>逐项求导得 Q′/Q=−⟨E⟩，Q″/Q=⟨E²⟩，撇号表示对 β 求导。因此 ∂² ln Q/∂β²=Var(E)=−∂U/∂β。</p>
+                <p>由 dβ/dT=−1/(kT²)，得到 Cᵥ=Var(E)/(kT²) ≥ 0。仅当所有有非零概率的状态能量相同时，方差才为零。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-21">
             <div class="source-page-heading">
@@ -592,6 +736,15 @@ S&amp;=-\frac{\partial A}{\partial T}\\
               <p>单个子系统的配分函数为 1 + exp(−βε)。对其对数求 β 导数时，基态项的导数为零，激发态项给出 −ε exp(−βε)。取负号就得到平均能量，即能级间隔乘以激发态概率。</p>
               <p>若有 N 个可独立计数的相同子系统，总配分函数是单个配分函数的 N 次方。取对数后变成 N 倍，所以总内能也为 N 倍。低温时总内能趋于 0，高温时趋于 Nε/2。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 简并两能级热容</p>
+              <p>基态和激发态的能量为 0、ε，简并度为 g₀、g₁。求内能和热容，并推导热容峰温度满足的方程。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>令 x=ε/(kT)，r=(g₁/g₀)exp(−x)。由 Q=g₀(1+r) 得 U=εr/(1+r)。用 dr/dx=−r 得 C/k=x²r/(1+r)²。</p>
+                <p>对 ln C 求 x 导数得 2/x−1+2r/(1+r)。令其为零即 x(1−r)=2(1+r)。低温指数衰减，高温 x² 趋零，所以峰值在中间温度，代回 T=ε/(kx)。</p>
+              </details>
+            </div>
           </div>
           <h3>4.3.3 巨正则系综</h3>
           <div class="source-page" id="pdf-page-21-2">
@@ -615,6 +768,15 @@ S&amp;=-\frac{\partial A}{\partial T}\\
             </figure>
             <p><strong>译注。</strong> 原讲义把 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>O</mi><msub><mo stretchy="false">⟩</mo><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">\langle O\rangle_N</annotation></semantics></math></span> 定义为已归一化的正则平均。因此巨正则平均中必须乘上 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">Q_N</annotation></semantics></math></span>。取 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>O</mi><mo>^</mo></mover><mo>=</mo><mover accent="true"><mi>I</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat O=\hat I</annotation></semantics></math></span> 即可检验归一化。</p>
 
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 粒子数扇区</p>
+              <p>系统有 M 个独立位置，每个位置至多容纳一个粒子，占据能量为 ε。求固定 N 的配分函数、巨配分函数和粒子数的完整概率分布。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>从 M 个位置选 N 个，故 Qₙ=C(M,n)exp(−βnε)。令 y=exp[β(μ−ε)]，对 n 从 0 到 M 求和，二项式定理给出 Ξ=(1+y)ᴹ。</p>
+                <p>P(N=n)=C(M,n)yⁿ/(1+y)ᴹ。令 p=y/(1+y)，即参数为 M、p 的二项分布。检查可得均值 Mp，方差 Mp(1−p)。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-22">
             <div class="source-page-heading">
@@ -641,6 +803,24 @@ S&amp;=-\frac{\partial A}{\partial T}\\
               <p>把固定粒子数 n 的所有态先求和得到正则配分函数 Qₙ（这里下标 n 表示粒子数）。恰有 n 个粒子的概率为 zⁿQₙ/Ξ，Ξ 是所有这些权重之和。于是对任意观测量，先算给定 n 时的条件平均，再乘这个概率并求和。</p>
               <p>对 Ξ 中的每一项施加 z∂/∂z，会把幂次 n 提到前面。除以 Ξ 后得到平均粒子数 z∂ ln Ξ/∂z。再对平均粒子数施加同一个微分运算，就得到粒子数方差。这里固定温度和体积。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 逸度与响应</p>
+              <p>证明在固定 T、V 下，平均粒子数对化学势的导数等于 β Var(N)。进一步求任意不显含 μ 的微观量 A 的响应。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>令权重 w=exp[−β(E−μN)]，则 ∂w/∂μ=βNw。平均值为 ∑Aw/∑w，分别对分子分母求导。</p>
+                <p>商法则得到 ∂⟨A⟩/∂μ=β(⟨AN⟩−⟨A⟩⟨N⟩)。令 A=N 即得结论，因方差非负，平均粒子数是 μ 的非减函数。</p>
+              </details>
+            </div>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 两能级子系统的化学势</p>
+              <p>N 个独立且可分别计数的两能级子系统，能级为 E₀ 和 E₀+ε。求新增一个同类子系统的自由能代价，并证明改变共同能量零点对激发概率和该代价的影响不同。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>单个配分函数为 Z=exp(−βE₀)[1+exp(−βε)]。总配分函数为 Zᴺ，所以新增自由能为 −kT ln Z=E₀−kT ln[1+exp(−βε)]。</p>
+                <p>两个能级同时上移 δ，新增自由能上移 δ。激发概率为 exp(−βε)/[1+exp(−βε)]，因共同因子约去而保持原值。讲义中化学势为负对应 E₀=0。</p>
+              </details>
+            </div>
           </div>
           <h3>4.3.4 利用储存库推导系综</h3>
           <div class="source-page" id="pdf-page-22-2">
@@ -673,6 +853,24 @@ k_B\ln\Omega_R(U_{\rm tot}-E_n)
               <p>设储存库得到全部能量和粒子时的熵为 S₀。小系统取走能量 E 和粒子数 N 后，储存库熵的一阶近似为 S₀ − E/T + μN/T。两项分别来自固定体积下的偏导 1/T 和 −μ/T。</p>
               <p>储存库态数正比于 exp(S/k)。共同的 exp(S₀/k) 在归一化时约去，留下 exp[−β(E−μN)]。当粒子数固定时，含 μN 的因子也约去。忽略高阶项要求储存库足够大，交换后温度和化学势的变化可忽略。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 有限热库的修正</p>
+              <p>总能量为 E，热库在 E 处温度为 T、热容为 C>0。将小系统指定微观态能量 ε 的对数权重展开到二阶，求它与零能态的概率比。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>微正则计数给出 ln[P(ε)/P(0)]=[Sᵣ(E−ε)−Sᵣ(E)]/k。这里比较两个指定微观态。</p>
+                <p>由 Sᵣ′=1/T，Sᵣ″=−1/(T²C)，概率比约为 exp[−βε−ε²/(2kT²C)]。热库越大，二阶修正越小，极限回到正则权重。</p>
+              </details>
+            </div>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 粒子库与能量库</p>
+              <p>小系统能级 Eᵢ、粒子数 Nᵢ，与固定体积的大储存库交换能量和粒子。由总系统等权推导两个指定微观态 i、j 的概率比，并求二者等概率的条件。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>每个态的权重正比于相容的库态数。用 dSᵣ=(dEᵣ−μdNᵣ)/T，库的能量和粒子数变化分别与小系统相反，故 Sᵣ(i)−Sᵣ(j)≈[−(Eᵢ−Eⱼ)+μ(Nᵢ−Nⱼ)]/T。</p>
+                <p>取指数得到概率比 exp{−β[(Eᵢ−Eⱼ)−μ(Nᵢ−Nⱼ)]}。有限正温下等概率要求 Eᵢ−Eⱼ=μ(Nᵢ−Nⱼ)。若两态粒子数相同，便要求能量相同。</p>
+              </details>
+            </div>
           </div>
           <h3>4.3.5 热力学第三定律</h3>
           <div class="source-page" id="pdf-page-23-2">
@@ -702,6 +900,15 @@ k_B\ln\Omega_R(U_{\rm tot}-E_n)
               <p>若最低激发能隙为 ΔE，且 kT 远小于 ΔE，第一激发态相对基态的单态权重为 exp[−ΔE/(kT)]。宏观晶体的低频振动却可以具有极小的能量，需另看低温热容。</p>
               <p>德拜模型给出定容热容约为 aT³。由 dS = Cᵥ dT/T，从 0 积分到 T 得到 S(T) − S(0) ≈ aT³/3。这个积分说明熵差如何趋于零，零温常数仍取决于基态性质。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 零温熵与低温幂律</p>
+              <p>系统的基态简并度为 g，平衡时基态等权。若低温下 Cᵥ≈aTˢ，a>0，求熵、内能和亥姆霍兹自由能的低温主项，并确定熵积分收敛条件。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>S(0)=k ln g。积分 Cᵥ/T 要求 s>0，此时 S≈k ln g+aTˢ/s。积分 Cᵥ 得 U≈U₀+aT<sup>s+1</sup>/(s+1)。</p>
+                <p>由 F=U−TS 得 F≈U₀−kT ln g−aT<sup>s+1</sup>/[s(s+1)]。代入 s=3 可检查德拜低温极限。</p>
+              </details>
+            </div>
           </div>
         </section>
 
@@ -745,6 +952,15 @@ k_B\ln\Omega_R(U_{\rm tot}-E_n)
             <p>若两轨道相同，反对称组合为零，因此两个费米子不能占据同一个单粒子态，这就是泡利不相容原理。玻色子可以同据一态，此时可直接用相同轨道的归一化乘积。</p>
             <p><strong>译注。</strong> 原讲义的系数 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">!</mo></mrow><annotation encoding="application/x-tex">1/2!</annotation></semantics></math></span> 相当于做交换投影。此处在两轨道正交归一的条件下给出归一化后的 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt{2}</annotation></semantics></math></span>。</p>
 
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 交换对称性与归一化</p>
+              <p>两个归一轨道 u、v 的重叠为 c。构造归一化的对称与反对称双粒子波函数，证明反对称态在两粒子完整坐标相同时为零。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>令 A=u(1)v(2)，B=v(1)u(2)。内积 ⟨A∣B⟩=∣c∣²，故 A±B 的模平方积分为 2(1±∣c∣²)。</p>
+                <p>分别除以 √[2(1±∣c∣²)] 即得归一态。交换坐标使 A、B 互换。坐标相同时 A=B，差为零。若 ∣c∣=1，反对称组合处处为零，无法归一。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-26">
             <div class="source-page-heading">
@@ -770,6 +986,15 @@ p_x=\frac{2\pi\hbar}{L}m_x,\qquad m_x\in\mathbb Z.
               <p>周期边界条件要求平面波沿任一方向走过盒长 L 后相位变化为 2π 的整数倍。于是相邻允许动量的间距为 2πℏ/L = h/L。三个方向相乘，一个格点占据的动量体积为 h³/V。</p>
               <p>半径 p、厚度 dp 的球壳体积为 4πp²dp，忽略自旋时其中约有 4πVp²dp/h³ 个态。再用 ε = p²/(2m) 和 dp = m dε/p，得到每单位能量的态数 4πVm√(2mε)/h³。若有独立的自旋简并度，还要乘上该因子。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 态密度与维数</p>
+              <p>边长 L 的 d 维周期盒中，粒子色散为 ε=apˢ，a、s 均为正，内部简并度为 q。设 d 维单位球体积为 B<sub>d</sub>，求累计态数和态密度。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>动量格点间距为 h/L。能量不超过 ε 的态落在半径 (ε/a)<sup>1/s</sup> 的球内，连续近似给出 G=qB<sub>d</sub>(L/h)ᵈ(ε/a)<sup>d/s</sup>。</p>
+                <p>对 ε 求导得 D(ε)=(d/s)G/ε。因此二次色散时三维态密度正比于 √ε，二维为常数，一维正比于 1/√ε。该近似要求区间内含许多格点。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-27">
             <div class="source-page-heading">
@@ -797,6 +1022,15 @@ p_x=\frac{2\pi\hbar}{L}m_x,\qquad m_x\in\mathbb Z.
                 </table>
               </div>
               <p>这两个态指完整的单粒子量子态。对于费米子，如果空间轨道相同但自旋不同，依然是两个不同的态。</p>
+            </div>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 占据数与能量约束</p>
+              <p>三个无简并态的能量依次为 0、ε、2ε。N 个全同玻色子的总能量为 Mε，M 为非负整数。求满足约束的微观态数。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>记最高态占据为 j，则中间态占据为 M−2j，最低态占据为 N−M+j。每个可行整数 j 唯一确定一个态。</p>
+                <p>非负性给出 max(0,M−N) ≤ j ≤ ⌊M/2⌋。故态数为 max{0,⌊M/2⌋−max(0,M−N)+1}。当 M 大于 2N 时无解。</p>
+              </details>
             </div>
           </div>
           <h3>4.4.2 粒子的分配</h3>
@@ -841,6 +1075,15 @@ p_x=\frac{2\pi\hbar}{L}m_x,\qquad m_x\in\mathbb Z.
               <p>固定每组总粒子数之后，第一组的每一种排法都可以配上第二组的任一排法。因此两组各有 3 和 4 种排法时，这一宏观分配贡献 12 个微观态。</p>
               <p>另一组满足相同总粒子数和总能量约束的分配若贡献 5 个态，两种分配合计就是 17 个态。等权假设下，第一种分配的概率是 12/17。由此可以区分总态数、指定分配的权重和它的概率。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 分组计数与合并</p>
+              <p>把 g 个单粒子态分成含 a 和 b 个态的两组，a+b=g。证明 N 个费米子的总排法满足 ∑ⱼ C(a,j)C(b,N−j)=C(g,N)，并给出求和范围。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>第一组放 j 个，第二组放 N−j 个。两组选择独立，故相乘。泡利限制给出 max(0,N−b) ≤ j ≤ min(a,N)。</p>
+                <p>不同 j 对应互斥事件，且每一种从 g 个态中选 N 个的方案都出现一次。于是总和等于 C(g,N)。也可比较 (1+x)ᵃ(1+x)ᵇ 两侧 xᴺ 的系数。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-30">
             <div class="source-page-heading">
@@ -861,6 +1104,15 @@ W_{\rm B}&amp;=\prod_i\frac{(n_i+g_i-1)!}{n_i!(g_i-1)!}.
             <p>也可以直接在首位之外的 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>+</mo><msub><mi>g</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n_i+g_i-1</annotation></semantics></math></span> 个位置选 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g_i-1</annotation></semantics></math></span> 个放竖线，其余放圆点。竖线从左到右对应 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">g_i</annotation></semantics></math></span> 个固定的单粒子态。原讲义问为什么这是一个组合数，这个构造给出了对应关系。例如 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g_i=1</annotation></semantics></math></span> 时 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\omega_i=1</annotation></semantics></math></span>，<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">g_i=2</annotation></semantics></math></span> 时 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>i</mi></msub><mo>=</mo><msub><mi>n</mi><mi>i</mi></msub><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\omega_i=n_i+1</annotation></semantics></math></span>。</p>
             <div class="study-note">
               <p><strong>两粒子、三态的具体画法。</strong> 用两个圆点和两条分隔线，画出 <code>● | | ●</code>。从左到右三个区域的粒子数是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,0,1)</annotation></semantics></math></span>。改换分隔线的位置，就会改换占据数。</p>
+            </div>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 玻色计数的边缘概率</p>
+              <p>N 个玻色子等权分配到 g 个简并态，g≥2。求指定态恰有 r 个粒子的概率，进而求空态的期望个数。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>所有非负整数分配共有 C(N+g−1,g−1) 种。固定一个态占据 r 后，剩余 N−r 个粒子分到 g−1 个态，共 C(N−r+g−2,g−2) 种。</p>
+                <p>两数相除即为概率，0≤r≤N。取 r=0 化简得 (g−1)/(N+g−1)。对每个态是否为空的指示量求和，期望空态数为 g(g−1)/(N+g−1)。</p>
+              </details>
             </div>
           </div>
           <div class="source-page" id="pdf-page-31">
@@ -918,6 +1170,15 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
               </div>
               <noscript>启用 JavaScript 后可更新结果。当前示例是 2 个粒子、3 个态。</noscript>
             </section>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 费米占据的关联</p>
+              <p>g 个等能态中有 N 个费米子，所有可行排法等权。求两个不同态占据数的协方差，并解释其符号。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>由对称性 ⟨nᵢ⟩=N/g。给定第一个态已占据，第二个态被占据的概率为 (N−1)/(g−1)，所以 ⟨nᵢnⱼ⟩=N(N−1)/[g(g−1)]。</p>
+                <p>减去 (N/g)² 得 −N(g−N)/[g²(g−1)]，其中 g>1。固定总数使一个态被占据后其余态可分的粒子减少。全空或全满时方差与协方差均为零。</p>
+              </details>
+            </div>
           </div>
           <h3>4.4.3 最概然分布</h3>
           <div class="source-page" id="pdf-page-31-2">
@@ -932,6 +1193,15 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
               <p>设满足约束的分配共有 M 种，最大权重为 Wₘₐₓ。则 Wₘₐₓ ≤ Ω ≤ M Wₘₐₓ。取对数后，精确熵与 k ln Wₘₐₓ 的差介于 0 和 k ln M 之间。</p>
               <p>例如固定组数 K，每组占据数最多有 N + 1 种取值，所以 M ≤ (N + 1)ᴷ。此时每个粒子的熵误差至多为 kK ln(N + 1)/N，在热力学极限趋于零。若分组数也随 N 增长，需要重新检查这个估计。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 最大项近似的误差</p>
+              <p>若 N 个粒子分入 K 个能量组，允许分配的最大权重为 W，证明精确熵与 k ln W 的每粒子误差上界，并给出 K 可随 N 增长的充分条件。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>每组占据最多有 N+1 种，故满足约束的方案数至多为 (N+1)ᴷ。总态数介于 W 和 W(N+1)ᴷ 之间。</p>
+                <p>取对数乘 k 再除以 N，误差介于 0 和 kK ln(N+1)/N 之间。只要 K ln(N+1)/N 趋零即可，例如 K 随 √N 增长。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-32">
             <div class="source-page-heading">
@@ -967,6 +1237,15 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
               <p>对一组含 g 个态、n 个粒子的费米计数取对数。斯特林近似下，与 n 有关的两项为 −n ln n − (g−n) ln(g−n)。一阶导数是 ln[(g−n)/n]，二阶导数为 −1/n − 1/(g−n)，在内部严格小于零。</p>
               <p>粒子数和能量约束都是线性的，不改变二阶导数。把一阶导数等于 α + βε 的条件指数化，便得到 g−n = n exp(α + βε)。移项后分母中的加一来自空态数 g−n。近似需要 n 和 g−n 都足够大。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 费米分布的约束极值</p>
+              <p>从组内费米组合数出发，在固定粒子数和总能量下求最概然占据，并证明内部驻点为极大值。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>在 nᵢ 和 gᵢ−nᵢ 都足够大时，用斯特林近似。对 ln W−α∑nᵢ−β∑εᵢnᵢ 求偏导，得到 ln[(gᵢ−nᵢ)/nᵢ]=α+βεᵢ。</p>
+                <p>解得 nᵢ=gᵢ/[exp(α+βεᵢ)+1]。二阶变分为 −∑[1/nᵢ+1/(gᵢ−nᵢ)](δnᵢ)²，对任意非零可行扰动严格为负。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-33">
             <div class="source-page-heading">
@@ -990,6 +1269,15 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
               <p>从组合数 (g+n−1)!/[n!(g−1)!] 出发。大组近似下，对数权重约为 (g+n) ln(g+n) − n ln n − g ln g。对 n 求导，两个常数项相消，得到 ln[(g+n)/n]。</p>
               <p>令它等于 α + βε，得到 g+n = n exp(α+βε)。将 n 移到右边并除以 g，即得 n/g = 1/[exp(α+βε)−1]。二阶导数 1/(g+n)−1/n 小于零。这里采用大数近似，单个基态发生宏观占据时应单独处理。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 乘子的热力学含义</p>
+              <p>设固定体积时最优组占据随 E、N 光滑变化。利用驻值条件证明 α=−μ/(kT)、β=1/(kT)，并说明为什么要固定体积。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>在最优点 ∂ ln W/∂nᵢ=α+βεᵢ。组能量和态数固定时，沿最优解族求微分，得 dS=k∑(α+βεᵢ)dnᵢ=kα dN+kβ dE。</p>
+                <p>与 dS=dE/T−μ dN/T 比较系数即可。体积变化会改变能谱或分组态数，热力学微分中也会多出 P dV/T。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-34">
             <div class="source-page-heading">
@@ -1005,6 +1293,15 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
               <p>先选出错的 6 题，有 38 760 种选法。每题有 4 个错项，因此答错的具体方式共有 38 760 × 4⁶ = 158 760 960 种。首位同学的答案可以任意，后两人各需独立匹配一次。</p>
               <p>在上述等概率模型中，三人完全相同的条件概率约为 3.97 × 10⁻¹⁷。若只要求错题题号相同，就只需匹配两次题号集合，概率约为 6.66 × 10⁻¹⁰。两种事件相差一个 4¹² 的因子。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 独立错题的组合概率</p>
+              <p>每份试卷有 L 道题，每题 q 个选项且唯一正确。两人独立、等可能地各错 r 题。求恰好有 j 道共同错题且这 j 题错项全部相同的概率。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>固定第一人的答卷。第二人从第一人的 r 道错题中选 j 道，再从其余 L−r 题中选 r−j 道，共 C(r,j)C(L−r,r−j) 种题号集合。</p>
+                <p>除以 C(L,r)，再乘共同错题逐题匹配的概率 (q−1)<sup>−j</sup>。范围为 max(0,2r−L)≤j≤r。其他错题的选项不受限制。</p>
+              </details>
+            </div>
           </div>
         </section>
 
@@ -1026,6 +1323,15 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
             </div>
             <p>理想玻尔兹曼气体本质上使用经典统计。先把粒子视作可区分的，也不限制一个态只能有一个粒子。给定 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><msub><mi>n</mi><mi mathvariant="bold">p</mi></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{n_{\mathbf p}\}</annotation></semantics></math></span>，排列 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span> 个粒子标签，再去掉每个态内部的重复排列，对应 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">!</mo><mi mathvariant="normal">/</mi><msub><mo>∏</mo><mi mathvariant="bold">p</mi></msub><msub><mi>n</mi><mi mathvariant="bold">p</mi></msub><mo stretchy="false">!</mo></mrow><annotation encoding="application/x-tex">N!/\prod_{\mathbf p}n_{\mathbf p}!</annotation></semantics></math></span> 种带标签微观状态。对玻色、费米气体，一组给定的占据数只指定一个多体基矢。</p>
 
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 粒子标签与多项式计数</p>
+              <p>N 个可区分粒子各可占据 g 个态。证明对所有满足粒子数约束的占据数组求和，∑ N!/∏ᵢnᵢ! = gᴺ，并求恰有一个态为空的带标签排法数，设 g≥2。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>每个粒子独立选择一个态，共 gᴺ 种。固定占据数后，在每个态内重排标签不产生新分配，除以各 nᵢ! 再求和即得恒等式。</p>
+                <p>先选唯一空态，有 g 种。对其余 g−1 个态使用容斥，排法数为 g∑ⱼ(−1)ʲC(g−1,j)(g−1−j)ᴺ，j 从 0 到 g−1。这里 N 为正整数。</p>
+              </details>
+            </div>
           </div>
           <h3>4.5.2 粒子的分配</h3>
           <div class="source-page" id="pdf-page-34-3">
@@ -1062,6 +1368,15 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
               <p>先把 N 个不同标签排成一列，按各组预定人数切段。每组一人时共有 N! 种。只有最后一组含 r 人时，内部 r! 种顺序对应同一组成员，所以除以 r!。若最后两组分别含 r、s 人，则要除以 r!s!。</p>
               <p>推广到任意组数就得到 N!/∏ᵢ nᵢ!，空组用 0! = 1。比如 5 人分进人数为 2、2、1 的三个指定组，结果为 30。还可以先选两人，再从剩下三人中选两人，得到 10 × 3 = 30。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 吉布斯因子与混合熵</p>
+              <p>同种经典理想气体在相同温度和数密度下被隔板分成两部分。利用 Qₙ=(V/λ³)ⁿ/n! 证明去掉隔板后广延阶的混合熵为零。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>用斯特林近似得 ln Qₙ≈n[ln(V/(nλ³))+1]。两侧的 Vᵢ/Nᵢ 都等于总 V/N，所以合并前后 ln Q 的广延项相同。</p>
+                <p>温度相同且内能只依赖温度和总粒子数，故由 S=k ln Q+U/T 得广延阶熵差为零。若漏掉阶乘，多出 k∑ᵢNᵢ ln(V/Vᵢ)，它来自标签重复计数。</p>
+              </details>
+            </div>
           </div>
           <h3>4.5.3 练习 · 最概然分布</h3>
           <div class="source-page" id="pdf-page-35-2">
@@ -1085,6 +1400,15 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
               <p>以玻尔兹曼组权重 gⁿ/n! 为基准，将玻色组合数的分子逐项展开，得到额外因子 ∏ⱼ(1+j/g)，费米组合数则给出 ∏ⱼ(1−j/g)。这里 j 从 0 到 n−1，费米情形取 n ≤ g。</p>
               <p>取对数并对 j/g 作一阶展开，改变量约为 ±n(n−1)/(2g)。按每个粒子平均，修正量约为 ±(n−1)/(2g)。这说明低占据极限下，三种计数给出的每粒子对数权重趋于一致。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 稀薄极限的计数修正</p>
+              <p>设 g 个态容纳 n 个粒子，n/g 很小。求玻色和费米组权重相对于经典组权重的对数修正至 1/g 的首项。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>将两个组合数都除以 gⁿ/n!，得到 ∏ⱼ(1±j/g)，j 从 0 到 n−1，上号为玻色。</p>
+                <p>逐项用 ln(1±u)=±u+O(u²)，求和得 ±n(n−1)/(2g)+O(n³/g²)。除以 n 后首项为 ±(n−1)/(2g)，说明小参数应按每态占据来判断。</p>
+              </details>
+            </div>
           </div>
           <h3>4.5.4 热力学</h3>
           <div class="source-page" id="pdf-page-35-3">
@@ -1139,6 +1463,15 @@ E&amp;=e^{-\alpha}\sum_i g_i\epsilon_i e^{-\beta\epsilon_i}\\
               <p>令 I₂ 和 I₄ 分别是含 p² 与 p⁴ 的径向积分，指数均为 −cp²，c = β/(2m)。粒子数积分含 I₂，能量积分还要乘以 p²/(2m)，因此 U/N = I₄/(2mI₂)。</p>
               <p>由 I₄ = −dI₂/dc 和 I₂ 正比于 c 的 −3/2 次方，得到 I₄/I₂ = 3/(2c)。于是 U/N = 3/(4mc) = 3kT/2。体积、角积分和逸度因子在相除时都约去了。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 动量分布与最概然值</p>
+              <p>三维经典自由粒子的动量大小为 p。求 p 的最概然值和动能 ε 的最概然值，证明两者不能直接通过 ε=p²/(2m) 相互换算。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>径向密度正比于 p² exp[−βp²/(2m)]。对数导数为 2/p−βp/m，峰值在 p=√(2mkT)，对应动能 kT。</p>
+                <p>改用能量变量时须乘 dp/dε=m/p，故能量密度正比于 √ε exp(−βε)。令 1/(2ε)−β=0，得峰值 kT/2。变量代换改变了每个等宽区间对应的概率。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-37">
             <div class="source-page-heading">
@@ -1162,6 +1495,15 @@ E&amp;=e^{-\alpha}\sum_i g_i\epsilon_i e^{-\beta\epsilon_i}\\
               <p>从 ln(n!) ≈ n ln n − n 得到每组的熵贡献约为 k[n ln(g/n) + n]。代入 ln(g/n) = α + βε，逐组相加得到 S/k = αN + βU + N。</p>
               <p>在固定 U、V 下，温度随 N 变化。用 T = 2U/(3Nk) 代回熵，热波长的三次方随 N 的 3/2 次方变化。因此对 N 求导时，对数项贡献的 −5/2 恰好抵消常数 5/2，留下 (∂S/∂N)<sub>U,V</sub> = kα = −μ/T。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 熵的热力学自检</p>
+              <p>由 S=Nk[ln(V/(Nλ³))+5/2]，λ=h/√(2πmkT)，U=3NkT/2，分别用熵的偏导恢复温度、压强和化学势。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>消去 T，方括号变为 ln V+(3/2)ln U−(5/2)ln N 加常数。固定 N、V 时 ∂S/∂U=3Nk/(2U)=1/T。</p>
+                <p>固定 U、N 时 ∂S/∂V=Nk/V=P/T。固定 U、V 时对 N 求导，括号内的 5/2 与求导产生的 −5/2 相消，得到 −μ/T=k ln[V/(Nλ³)]。</p>
+              </details>
+            </div>
           </div>
         </section>
 
@@ -1193,6 +1535,15 @@ E&amp;=e^{-\alpha}\sum_i g_i\epsilon_i e^{-\beta\epsilon_i}\\
             <div class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>N</mi><mo>=</mo><mn>0</mn></mrow><mi mathvariant="normal">∞</mi></munderover><munder><mo>∑</mo><mrow><mo stretchy="false">{</mo><msub><mi>n</mi><mi mathvariant="bold">p</mi></msub><mo stretchy="false">}</mo><mo>:</mo><mtext> </mtext><mo>∑</mo><msub><mi>n</mi><mi mathvariant="bold">p</mi></msub><mo>=</mo><mi>N</mi></mrow></munder><mo>=</mo><munder><mo>∑</mo><msub><mi>n</mi><mn>0</mn></msub></munder><munder><mo>∑</mo><msub><mi>n</mi><mn>1</mn></msub></munder><mo>⋯</mo><mtext> </mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\sum_{N=0}^{\infty}\sum_{\{n_{\mathbf p}\}:\,\sum n_{\mathbf p}=N}=\sum_{n_0}\sum_{n_1}\cdots .</annotation></semantics></math></span></div>
             <p>例如有三个单粒子态时，<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N=0</annotation></semantics></math></span> 只有 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,0,0)</annotation></semantics></math></span>，<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N=1</annotation></semantics></math></span> 有 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,0,0),(0,1,0),(0,0,1)</annotation></semantics></math></span>。右边独立求和所得的每一项，都属于左边恰好一个粒子数扇区。</p>
 
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 巨配分函数与正则系数</p>
+              <p>给定单粒子配分函数 q(β)。从理想气体各单态巨配分因子的乘积出发，求两个全同粒子的正则配分函数，并分辨同态项。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>记 xᵢ=exp(−βεᵢ)。取逸度 z 的二次项，两个不同态贡献 ∑<sub>i＜j</sub> xᵢxⱼ。玻色子还可同态，增加 ∑ᵢxᵢ²，费米子没有这项。</p>
+                <p>利用 q(β)²=2∑<sub>i＜j</sub>xᵢxⱼ+q(2β)，得到 Q₂=[q(β)²±q(2β)]/2。上号为玻色，下号为费米。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-39">
             <div class="source-page-heading">
@@ -1249,6 +1600,15 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
               <p>设 x = z exp(−βε)。若单态配分因子为 F(x) = ∑ₙ xⁿ，则每一项的概率为 xⁿ/F。对各项乘上 n 并相加，得到平均占据数 xF′(x)/F(x)。</p>
               <p>费米态只有 n = 0、1，故 F = 1+x，平均为 x/(1+x)。玻色态允许所有非负整数，故 F = 1/(1−x)，平均为 x/(1−x)，要求 x 小于 1。这也解释了有限系统中玻色化学势必须低于最低单粒子能量。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 单态粒子数涨落</p>
+              <p>设一个单粒子态的平均占据为 f。分别求理想玻色和费米气体中这一态的占据方差，并与均值比较。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>令 x=z exp(−βε)，单态配分因子为 F。对归一化概率 xⁿ/F 求对数变量 ln x 的导数得 (n−f)xⁿ/F，故方差为 x df/dx。</p>
+                <p>玻色情形 f=x/(1−x)，得方差 f(1+f)。费米情形 f=x/(1+x)，得 f(1−f)。与相同均值的泊松分布相比，前者涨落增强，后者受抑制。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-40">
             <div class="source-page-heading">
@@ -1266,6 +1626,15 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
               <img src="assets/quantum-distributions.png" width="1207" height="667" loading="lazy" alt="玻色曲线在左侧高于玻尔兹曼曲线，费米曲线较低，三条曲线向右靠拢。">
               <figcaption><strong>三种分布什么时候接近？</strong>横轴越大，该态越难被占据，三条曲线都接近玻尔兹曼分布。图中只比较玻色分布可用的正横轴区间。</figcaption>
             </figure>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 化学势与收敛性</p>
+              <p>最低能量为 ε₀、简并度有限。证明有限体积理想玻色气体在正温下必须有 μ 小于 ε₀，并分析 μ 从下方接近 ε₀ 时单个最低态的平均数与标准差之比。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>最低态的各占据权重为 exp[−β(ε₀−μ)n]。几何级数收敛要求公比小于 1，即 μ＜ε₀。</p>
+                <p>记 δ=β(ε₀−μ)，则 f=1/(exp δ−1)≈1/δ。由方差 f(1+f)，均值除以标准差为 √[f/(1+f)]，趋于 1。这里采用巨正则系综。</p>
+              </details>
+            </div>
           </div>
           <h3>4.6.2 物态方程</h3>
           <div class="source-page" id="pdf-page-40-2">
@@ -1290,6 +1659,24 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
               <p>给定温度和数密度时，先把数密度积分当成关于 μ 的方程。对费米气体，μ 增大时各态平均占据数增大，因此可以逐步调节 μ，直到积分给出的密度与给定值一致。再把同一个 μ 代入压强积分。</p>
               <p>稀薄时令 x = z exp[−βp²/(2m)]，近似 ln(1+x) ≈ x 且 x/(1+x) ≈ x。此时 P/(kT) 和平均粒子数密度的积分相同，直接恢复理想气体物态方程。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 零温费米气体</p>
+              <p>三维自由费米气体的内部简并度为 g，数密度为 n。求零温费米动量、平均能量和压强。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>零温下填满半径 p<sub>F</sub> 的动量球。由 n=4πg(p<sub>F</sub>)³/(3h³)，得 p<sub>F</sub>=h[3n/(4πg)]<sup>1/3</sup>。定义 ε<sub>F</sub>=(p<sub>F</sub>)²/(2m)。</p>
+                <p>能量积分比粒子数积分多乘 p²/(2m)，故 U/N=3ε<sub>F</sub>/5。固定 N 时 U 正比于 V<sup>−2/3</sup>，用 P=−∂U/∂V 得 P=2U/(3V)=2nε<sub>F</sub>/5。</p>
+              </details>
+            </div>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 从压强求密度</p>
+              <p>给定费米气体压强 P=kT∑ᵢln[1+exp(β(μ−εᵢ))]/V。证明固定温度下对 μ 求偏导得到数密度，再证明等温压缩系数非负。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>逐项求导后 kTβ=1，每一项给出费米平均占据数除以 V。因此 ∂P/∂μ=n。再求一次导数，得到 ∂n/∂μ=β∑ᵢ fᵢ(1−fᵢ)/V，其中 fᵢ 为平均占据数。</p>
+                <p>在热力学极限下，固定粒子数有 dV/V=−dn/n。于是 κ<sub>T</sub>=(∂n/∂P)<sub>T</sub>/n=(∂n/∂μ)<sub>T</sub>/n²。因各 fᵢ 在 0 与 1 之间，故结果非负。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-41">
             <div class="source-page-heading">
@@ -1326,6 +1713,24 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
               <p>能量零点取在基态，令 z 从下方趋近 1。基态平均占据数为 z/(1−z)。要让它随体积 V 成正比，1−z 就要按 1/V 的量级缩小。此时基态对粒子数密度的贡献可保持有限。</p>
               <p>基态对 P/(kT) 的贡献却是 −ln(1−z)/V，仅按 ln V/V 的量级变化，极限为零。直接把整个求和换成积分会丢掉这个单独动量点对粒子数的贡献。基态能量取零时，它对动能也没有贡献。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 玻色凝聚的临界条件</p>
+              <p>三维均匀无自旋理想玻色气体的基态能量取零。推导固定密度 n 下的临界温度及低于临界温度时的基态比例。可用 ζ(s)=∑ⱼ j<sup>−s</sup>。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>令 μ 趋于零，把激发态占据展开成 ∑ⱼ exp(−jβε)，j 从 1 起。每项动量积分等于 1/(λ³j<sup>3/2</sup>)，故激发态密度上限为 ζ(3/2)/λ³。</p>
+                <p>令此上限等于 n，得 T<sub>c</sub>=h²[n/ζ(3/2)]<sup>2/3</sup>/(2πmk)。低温下上限随 T<sup>3/2</sup> 变化，其余粒子进入基态，所以 N₀/N=1−(T/T<sub>c</sub>)<sup>3/2</sup>。</p>
+              </details>
+            </div>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 维数对凝聚的限制</p>
+              <p>考虑 d 维均匀理想玻色气体，色散 ε=apˢ。用低动量积分判定热力学极限下何时存在正温凝聚，并分析临界维数。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>在 μ 趋于零时，激发态密度积分的低动量部分正比于 ∫p<sup>d−1</sup>dp/[exp(βapˢ)−1]。展开分母后得到 ∫p<sup>d−s−1</sup>dp。</p>
+                <p>下限收敛要求 d>s。若 d=s 则对数发散，d＜s 则幂次发散。高动量端指数收敛。因此只有 d>s 时激发态密度才有有限的饱和值。</p>
+              </details>
+            </div>
           </div>
           <h3>4.6.3 内能</h3>
           <div class="source-page" id="pdf-page-41-2">
@@ -1349,6 +1754,15 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
               <p>巨配分函数里每项的权重可写成 zᴺ exp(−βE)。固定 z 对 β 求负导数时只带下 E，除以巨配分函数便得到 U。若固定 μ，把同一项写为 exp[−β(E−μN)]，此时带下的是 E−μN。</p>
               <p>因此固定 μ 的负对数导数等于 U−μ⟨N⟩。要恢复内能，需再加上 μ⟨N⟩。对给定平均粒子数的问题，最后仍要利用粒子数方程确定 μ。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 固定逸度的内能导数</p>
+              <p>三维自由理想量子气体在热力学极限下满足 ln Ξ=Vλ<sup>−3</sup>F(z)。从巨配分函数证明 U=3PV/2，并求固定 μ 时的负 β 导数。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>固定 z 时，λ 正比于 √β，故 −∂ ln Ξ/∂β=3 ln Ξ/(2β)。结合 ln Ξ=βPV 即得结论。</p>
+                <p>固定 μ 时，∂z/∂β=μz。链式法则多出 −μz∂ ln Ξ/∂z=−μ⟨N⟩。因此此时的负导数为 U−μ⟨N⟩。</p>
+              </details>
+            </div>
           </div>
         </section>
 
@@ -1372,6 +1786,15 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
             \simeq\frac1{N!h^{3N}}\int\dif^{3N}p\,\dif^{3N}r\,
             e^{-\beta H_{\rm cl}(\mathbf p,\mathbf r)} .</annotation></semantics></math></span></div>
 
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 经典相空间中的阶乘</p>
+              <p>无自旋自由粒子在高温稀薄极限满足 Qₙ=(V/λ³)ⁿ/n!。推导加一个粒子的自由能差，求热力学极限，并说明漏掉阶乘会造成什么体积依赖。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>利用 F=−kT ln Q，直接取相邻配分函数之比 V/[(N+1)λ³]，得到 ΔF=kT ln[(N+1)λ³/V]。</p>
+                <p>固定 n=N/V 取极限得 μ=kT ln(nλ³)。若删去阶乘，结果为 −kT ln(V/λ³)，即使密度固定也随体积增大而下降，违反化学势的强度性质。</p>
+              </details>
+            </div>
           </div>
           <h3>4.7.1 自由粒子</h3>
           <div class="source-page" id="pdf-page-42-2">
@@ -1407,6 +1830,15 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
               <p>令 P 交换两粒子，在有标签的乘积空间里，对称与反对称投影分别为 (I+P)/2 和 (I−P)/2。因为 P² = I，两个投影各自平方后仍等于自身，且二者相乘为零。</p>
               <p>若轨道 a、b 不同，有序对 (a,b) 与 (b,a) 各向投影的迹贡献 1/2，合计为 1。若两个轨道相同，交换后原态不变，对称投影贡献 1，反对称投影贡献 0。这说明重复轨道必须连同交换项一起计数。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 交换投影的维数</p>
+              <p>单粒子空间维数为 g。用交换算符 P 在双粒子乘积空间中求对称、反对称子空间的维数，并与占据计数对照。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>在乘积基 ∣i,j⟩ 上，P 的对角元为 δᵢⱼ，所以 Tr P=g，而 Tr I=g²。投影 (I±P)/2 的本征值只可能为 0 或 1，其迹就是像空间维数。</p>
+                <p>两维数为 g(g+1)/2 和 g(g−1)/2。前者包括 g 个同态组合，后者只能从 g 个态中选两个不同态。相加恰好得到 g²。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-44">
             <div class="source-page-heading">
@@ -1435,6 +1867,15 @@ f(\mathbf R)
               <p>模平方中，波函数及其复共轭各带一个排列，记为 P 和 Q。将积分变量统一重排，使其中一项回到原顺序，另一项只依赖相对排列 P⁻¹Q。积分区间和自由动能在这种重排下不变。</p>
               <p>固定相对排列 R 后，任选 P 便唯一确定 Q = PR。因此每个 R 恰好出现 N! 次。费米子的符号也只依赖 R，因为 P 的符号平方为 1。这个重复因子约去波函数模平方中的归一化因子。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 自由热核的空间尺度</p>
+              <p>令 K(r)=∫d³p exp[−βp²/(2m)+ip·r/ℏ]/h³。不直接计算高斯积分，利用动量分部积分求 K(r)/K(0)。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>对被积指数函数求 pₓ 导数并在全空间积分，边界项为零。因此带 pₓ 的积分等于 imxK/(βℏ)，这里积分测度含 h⁻³。</p>
+                <p>再对 K 求 x 导数得 ∂ₓK=−mxK/(βℏ²)。三个方向相同，积分得 K(r)/K(0)=exp[−mr²/(2βℏ²)]=exp(−πr²/λ²)。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-45">
             <div class="source-page-heading">
@@ -1484,6 +1925,15 @@ Q_N&amp;\simeq \frac1{N!h^{3N}}
               <p>三个标签共有 6 种排列。恒等排列贡献 1。三种两两交换分别贡献 ±f₁₂²、±f₁₃²、±f₂₃²。剩下两种是方向相反的三循环，各贡献 f₁₂f₂₃f₃₁。</p>
               <p>三循环可以拆成两次交换，故对费米子也是正号。若把互不相同的三个标签作为无序集合求和，每组要计入两个方向。恒等项单独保留时，位置积分给出 Vᴺ，动量积分给出热波长因子，最终得到 (V/λ³)ᴺ/N!。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 三粒子置换循环</p>
+              <p>设 qⱼ 是单粒子在逆温度 jβ 下的配分函数。利用三粒子对称或反对称投影，推导 Q₃ 关于 q₁、q₂、q₃ 的表达式。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>在乘积能量基中，置换后与原态有非零内积要求同一循环内标签相同。恒等项给 q₁³。每个对换迫使两个标签相同，给 q₂q₁，共三个，费米时取负号。</p>
+                <p>两种三循环都要求三个标签相同，均给 q₃。三循环是偶排列。除以 3! 后得 Q₃=(q₁³±3q₁q₂+2q₃)/6，上号为玻色。</p>
+              </details>
+            </div>
           </div>
           <div class="source-page" id="pdf-page-46">
             <div class="source-page-heading">
@@ -1513,6 +1963,15 @@ Q_N&amp;\simeq \frac1{N!h^{3N}}
               <p>展开所有粒子对因子的乘积，常数项和只选一个粒子对的项恰好复现恒等排列与单次交换。继续相乘会出现多个因子的乘积，其中有些粒子对共享标签，不能直接代表完整的置换求和。</p>
               <p>对两个粒子，距离为零时 f = 1，玻色因子为 2，统计势为 −kT ln 2。相同自旋费米子的因子为 0，统计势趋于正无穷。距离远大于 λ 时，两种势都趋于零。多粒子稀薄近似需留意更长的交换循环。</p>
             </details>
+            <div class="worked-example exam-practice">
+              <p class="example-title">随堂练习 · 交换统计势与压强修正</p>
+              <p>无自旋稀薄气体的两体统计势满足 exp(−βv)=1±exp(−2πr²/λ²)。已知第二维里系数 B₂=−∫[exp(−βv)−1]d³r/2，求 B₂ 和压强首项修正。可用归一积分 ∫exp(−πu²)d³u=1。</p>
+              <details>
+                <summary>查看解题过程</summary>
+                <p>令 u=√2 r/λ，体积元变为 λ³d³u/2<sup>3/2</sup>。代入得 B₂=∓λ³/2<sup>5/2</sup>，玻色为负，费米为正。</p>
+                <p>代入 P/(kT)=n+B₂n²+…，得到相对经典压强的首项修正 ∓nλ³/2<sup>5/2</sup>。它在 nλ³ 远小于 1 时才是小量。</p>
+              </details>
+            </div>
           </div>
         </section>
 
