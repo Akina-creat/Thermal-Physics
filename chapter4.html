@@ -35,6 +35,17 @@
       .tree-node details { padding-inline:.25rem; }
       .tree-children .tree-node details[open] > :is(p,div) { margin-left:-1.65rem; background:white; padding:.25rem; }
     }
+      .practice-done {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      min-height: 44px;
+      margin-top: .5rem;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .practice-done input { width: 1.25rem; height: 1.25rem; accent-color: var(--accent); margin: 0; }
   </style>
 </head>
 <body id="top" class="quantum-chapter">
@@ -620,6 +631,9 @@
                 <p>令 p=∣a∣²。利用 ∣b∣²=1−p，模平方展开为 p²+(1−p)²+2p(1−p)cos(Δt/ℏ)。用 1−cos θ=2sin²(θ/2) 化简。</p>
                 <p>两个非负权重之和为 1，乘积至多为 1/4。因此必须等权且相对相位为 π 的奇数倍。最早正交时刻为 πℏ/∣Δ∣。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <h3>4.1.2 表象理论</h3>
@@ -767,6 +781,9 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
                 <p>具体地，每项为 ⟨n∣A∣m⟩⟨m∣A∣n⟩。由于 A†=A，前一因子恰好是后一因子的复共轭。</p>
                 <p>其中 m=n 的一项恰为 ⟨A⟩²，扣除便得到所求。方差为零等价于 A∣n⟩ 在其余方向的分量全部为零。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <div class="source-page" id="pdf-page-15">
@@ -851,6 +868,9 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
                 <p>从 0 到 τ，指数函数的原函数为 exp(−iωt)/(−iω)。这个积分式只适用于 ω≠0。两个单位复数之差的模至多为 2。</p>
                 <p>模不超过 2∣cₙcₘ∣/(∣ω∣τ)，故极限为零。若能量相同，直接积分常数得 cₙcₘ*。因此简并子空间内仍可有相干，对角概率也保留初值。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <div class="source-page" id="pdf-page-17">
@@ -925,6 +945,9 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
                 <p>例如 PᵤPᵥ=⟨u∣v⟩∣u⟩⟨v∣，取迹后得到 ⟨u∣v⟩⟨v∣u⟩=s。另一个交叉项也为 s。因此纯度为 p²+(1−p)²+2p(1−p)s。</p>
                 <p>展开得到 Tr(ρ²)=1−2p(1−p)(1−s)。当且仅当只选一种制备，或 s=1 即两态仅差整体相位时，纯度为 1。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
             
           </div>
@@ -985,6 +1008,9 @@ B=\begin{pmatrix} b_1(t)\\ b_2(t)\\ \vdots \end{pmatrix}.
                 <p>归一化分母与所考察的 e 无关。对 W 取对数保持最大值位置，而第二个熵函数的自变量为 E−e，因此微分带负号。</p>
                 <p>令 k ln W=Sₐ(e)+Sᵦ(E−e)，求导为 1/Tₐ−1/Tᵦ。驻点两温度相等。若热容均为正，二阶导数为 −1/(Tₐ²Cₐ)−1/(Tᵦ²Cᵦ)，故为极大值。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <h3>4.3.2 正则系综</h3>
@@ -1026,6 +1052,9 @@ Q_N(V,T)&amp;=\Tr_N\hat\rho=\Tr_N e^{-\beta\hat H}\\
                 <p>具体地，(ln Q)″=Q″/Q−(Q′/Q)²=⟨E²⟩−⟨E⟩²。再用 Cᵥ=(∂U/∂T)ᵥ 把 β 导数换为温度导数。</p>
                 <p>由 dβ/dT=−1/(kT²)，得到 Cᵥ=Var(E)/(kT²) ≥ 0。仅当所有有非零概率的状态能量相同时，方差才为零。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <div class="source-page" id="pdf-page-21">
@@ -1077,6 +1106,9 @@ S&amp;=-\frac{\partial A}{\partial T}\\
                 <p>具体地，dU/dx=−εr/(1+r)²，而 dx/dT=−x/T。两式相乘得到热容。由于 x 随 T 单调变化，求峰值可以直接对 x 求导。</p>
                 <p>对 ln C 求 x 导数得 2/x−1+2r/(1+r)。令其为零即 x(1−r)=2(1+r)。低温指数衰减，高温 x² 趋零，所以峰值在中间温度，代回 T=ε/(kx)。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <h3>4.3.3 巨正则系综</h3>
@@ -1111,6 +1143,9 @@ S&amp;=-\frac{\partial A}{\partial T}\\
                 <p>对每个 n，未归一化的总权重是 zⁿQₙ=C(M,n)yⁿ。检查归一化时，将 n 从 0 加到 M 恰好恢复 (1+y)ᴹ。</p>
                 <p>P(N=n)=C(M,n)yⁿ/(1+y)ᴹ。令 p=y/(1+y)，即参数为 M、p 的二项分布。检查可得均值 Mp，方差 Mp(1−p)。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <div class="source-page" id="pdf-page-22">
@@ -1148,6 +1183,9 @@ S&amp;=-\frac{\partial A}{\partial T}\\
                 <p>分子的导数除以 Ξ 给出 β⟨AN⟩。分母求导产生 −⟨A⟩(∂Ξ/∂μ)/Ξ，其中 (∂Ξ/∂μ)/Ξ=β⟨N⟩。</p>
                 <p>商法则得到 ∂⟨A⟩/∂μ=β(⟨AN⟩−⟨A⟩⟨N⟩)。令 A=N 即得结论，因方差非负，平均粒子数是 μ 的非减函数。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
             
           </div>
@@ -1192,6 +1230,9 @@ k_B\ln\Omega_R(U_{\rm tot}-E_n)
                 <p>由链式法则 d(1/T)/dE=−T⁻²dT/dE，而 dT/dE=1/C。代入 Sᵣ(E−ε)=Sᵣ(E)−εSᵣ′(E)+ε²Sᵣ″(E)/2+…，保留二阶。</p>
                 <p>由 Sᵣ′=1/T，Sᵣ″=−1/(T²C)，概率比约为 exp[−βε−ε²/(2kT²C)]。热库越大，二阶修正越小，极限回到正则权重。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
             
           </div>
@@ -1233,6 +1274,9 @@ k_B\ln\Omega_R(U_{\rm tot}-E_n)
                 <p>具体地，熵差为从 0 到 T 的 aT′<sup>s−1</sup> 积分，内能差为 aT′<sup>s</sup> 积分。自由能里同阶系数相减为 a[1/(s+1)−1/s]。</p>
                 <p>由 F=U−TS 得 F≈U₀−kT ln g−aT<sup>s+1</sup>/[s(s+1)]。代入 s=3 可检查德拜低温极限。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
         </section>
@@ -1287,6 +1331,9 @@ k_B\ln\Omega_R(U_{\rm tot}-E_n)
                 <p>交叉积分可以拆成两个单粒子内积 ⟨u∣v⟩⟨v∣u⟩。这也说明只有正交轨道才能直接使用常见的 1/√2 系数。</p>
                 <p>分别除以 √[2(1±∣c∣²)] 即得归一态。交换坐标使 A、B 互换。坐标相同时 A=B，差为零。若 ∣c∣=1，反对称组合处处为零，无法归一。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <div class="source-page" id="pdf-page-26">
@@ -1323,6 +1370,9 @@ p_x=\frac{2\pi\hbar}{L}m_x,\qquad m_x\in\mathbb Z.
                 <p>将 G 写成常数乘 ε<sup>d/s</sup>，再按能量求导。在普通三维盒中代入 B<sub>d</sub>=4π/3、a=1/(2m)、s=2，可验算 D=4πqVm√(2mε)/h³。</p>
                 <p>对 ε 求导得 D(ε)=(d/s)G/ε。因此二次色散时三维态密度正比于 √ε，二维为常数，一维正比于 1/√ε。该近似要求区间内含许多格点。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <div class="source-page" id="pdf-page-27">
@@ -1362,6 +1412,9 @@ p_x=\frac{2\pi\hbar}{L}m_x,\qquad m_x\in\mathbb Z.
                 <p>记 q=exp(−βε)。先写 Q<sub>N</sub>=∑ₘd<sub>N</sub>(m)qᵐ。再乘 zᴺ 对 N 求和，改用 r=N−m 和 m 两个独立指标，每项权重变成 zʳ(zq)ᵐ。</p>
                 <p>由二项式和负二项式展开得 Ξ<sub>F</sub>=(1+z)ᵍ(1+zq)ʰ，Ξ<sub>B</sub>=(1−z)<sup>−g</sup>(1−zq)<sup>−h</sup>，玻色情况要求 z＜1。取 z 的一次项均得 g+hq，可检验单粒子简并度。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <h3>4.4.2 粒子的分配</h3>
@@ -1438,6 +1491,9 @@ W_{\rm B}&amp;=\prod_i\frac{(n_i+g_i-1)!}{n_i!(g_i-1)!}.
                 <p>当 r=0 时，分子为 (N+g−2)!/[N!(g−2)!]，分母为 (N+g−1)!/[N!(g−1)!]。相除后只留下相邻阶乘的比。</p>
                 <p>两数相除即为概率，0≤r≤N。取 r=0 化简得 (g−1)/(N+g−1)。对每个态是否为空的指示量求和，期望空态数为 g(g−1)/(N+g−1)。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <div class="source-page" id="pdf-page-31">
@@ -1556,6 +1612,9 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
                 <p>对 −n ln n−(g−n)ln(g−n) 求导，常数项抵消。将驻值条件指数化得 gᵢ−nᵢ=nᵢ exp(α+βεᵢ)。最后用 ∑nᵢ=N、∑εᵢnᵢ=E 确定乘子。</p>
                 <p>解得 nᵢ=gᵢ/[exp(α+βεᵢ)+1]。二阶变分为 −∑[1/nᵢ+1/(gᵢ−nᵢ)](δnᵢ)²，对任意非零可行扰动严格为负。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <div class="source-page" id="pdf-page-33">
@@ -1590,6 +1649,9 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
                 <p>由于 ∑dnᵢ=dN 且 ∑εᵢdnᵢ=dE，两个乘子分别是熵对粒子数、能量的偏导除以 k。这里允许在相邻平衡态间改变 N、E。</p>
                 <p>与 dS=dE/T−μ dN/T 比较系数即可。体积变化会改变能谱或分组态数，热力学微分中也会多出 P dV/T。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <div class="source-page" id="pdf-page-34">
@@ -1675,6 +1737,9 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
                 <p>令共同数密度为 n，则两侧对数配分函数分别是 Nᵢ[1−ln(nλ³)]。相加正好给出 (N₁+N₂)[1−ln(nλ³)]。此处只保留随 N 成正比的项。</p>
                 <p>温度相同且内能只依赖温度和总粒子数，故由 S=k ln Q+U/T 得广延阶熵差为零。若漏掉阶乘，多出 k∑ᵢNᵢ ln(V/Vᵢ)，它来自标签重复计数。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <h3>4.5.3 练习 · 最概然分布</h3>
@@ -1709,6 +1774,9 @@ W_{\rm F}&amp;=\prod_i\omega_i^{\rm F}.
                 <p>用 ∑ⱼ j=n(n−1)/2 和 ∑ⱼ j²=n(n−1)(2n−1)/6，分别计算线性项及余项的量级。</p>
                 <p>逐项用 ln(1±u)=±u+O(u²)，求和得 ±n(n−1)/(2g)+O(n³/g²)。除以 n 后首项为 ±(n−1)/(2g)，说明小参数应按每态占据来判断。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <h3>4.5.4 热力学</h3>
@@ -1798,6 +1866,9 @@ E&amp;=e^{-\alpha}\sum_i g_i\epsilon_i e^{-\beta\epsilon_i}\\
                 <p>比较 dS=dU/T+(P/T)dV−(μ/T)dN。注意固定 U 时，增添粒子会改变温度，不能直接把 λ 当作常数。</p>
                 <p>固定 U、N 时 ∂S/∂V=Nk/V=P/T。固定 U、V 时对 N 求导，括号内的 5/2 与求导产生的 −5/2 相消，得到 −μ/T=k ln[V/(Nλ³)]。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
         </section>
@@ -1840,6 +1911,9 @@ E&amp;=e^{-\alpha}\sum_i g_i\epsilon_i e^{-\beta\epsilon_i}\\
                 <p>乘积的二次项来自两个不同因子各取一次项，或单个因子取二次项。前者每个无序对只计一次。把 q(β)² 的双重求和拆为对角和非对角两部分。</p>
                 <p>利用 q(β)²=2∑<sub>i＜j</sub>xᵢxⱼ+q(2β)，得到 Q₂=[q(β)²±q(2β)]/2。上号为玻色，下号为费米。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <div class="source-page" id="pdf-page-39">
@@ -1907,6 +1981,9 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
                 <p>两边乘 n 后求和，右侧为 ⟨n²⟩−f⟨n⟩。费米态的 F=1+x，玻色态的 F=1/(1−x)，后者要求 x＜1。</p>
                 <p>玻色情形 f=x/(1−x)，得方差 f(1+f)。费米情形 f=x/(1+x)，得 f(1−f)。与相同均值的泊松分布相比，前者涨落增强，后者受抑制。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <div class="source-page" id="pdf-page-40">
@@ -1960,6 +2037,9 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
                 <p>球壳积分给出 U/V=(4πg/h³)(pᶠ)⁵/(10m)。除以 n 后得到平均能量。因 εᶠ 正比于 (N/V)<sup>2/3</sup>，固定 N 对 V 求导即可得压强。</p>
                 <p>能量积分比粒子数积分多乘 p²/(2m)，故 U/N=3ε<sub>F</sub>/5。固定 N 时 U 正比于 V<sup>−2/3</sup>，用 P=−∂U/∂V 得 P=2U/(3V)=2nε<sub>F</sub>/5。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
             <div class="worked-example exam-practice" id="practice-42">
               <p class="example-title">随堂练习 · 由逸度展开消去化学势</p>
@@ -1971,6 +2051,9 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
                 <p>固定温度用 n=z∂(βP)/∂z，得到 u=nλ³=z+σz²/2<sup>3/2</sup>+O(z³)。设 z=u+au²，比较系数得 a=−σ/2<sup>3/2</sup>。</p>
                 <p>代回压强式并除以 u，得 P/(nkT)=1−σnλ³/2<sup>5/2</sup>+O((nλ³)²)。相同密度和温度下，玻色压强偏低，费米偏高。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <div class="source-page" id="pdf-page-41">
@@ -2018,6 +2101,9 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
                 <p>在第 j 项中作变量代换 p′=√j p，三维体积元给出 j<sup>−3/2</sup>，剩余积分为 (2πmkT)<sup>3/2</sup>/h³。临界点刚好可由激发态容纳全部粒子。</p>
                 <p>令此上限等于 n，得 T<sub>c</sub>=h²[n/ζ(3/2)]<sup>2/3</sup>/(2πmk)。低温下上限随 T<sup>3/2</sup> 变化，其余粒子进入基态，所以 N₀/N=1−(T/T<sub>c</sub>)<sup>3/2</sup>。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
             
           </div>
@@ -2053,6 +2139,9 @@ n_{\mathbf p}e^{\beta\mu N-\beta\sum_{\mathbf q}\epsilon_{\mathbf q}n_{\mathbf q
                 <p>由 λ=h√[β/(2πm)]，有 ∂λ<sup>−3</sup>/∂β=−3λ<sup>−3</sup>/(2β)。若改为固定 μ，则对 z 的导数还要用 z∂ ln Ξ/∂z=⟨N⟩。</p>
                 <p>固定 μ 时，∂z/∂β=μz。链式法则多出 −μz∂ ln Ξ/∂z=−μ⟨N⟩。因此此时的负导数为 U−μ⟨N⟩。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
         </section>
@@ -2152,6 +2241,9 @@ f(\mathbf R)
                 <p>具体地，∂G/∂pₓ=(−βpₓ/m+ix/ℏ)G。另一方面 ∂G/∂x=ipₓG/ℏ。消去含 pₓ 的积分后得到关于坐标的微分方程。</p>
                 <p>再对 K 求 x 导数得 ∂ₓK=−mxK/(βℏ²)。三个方向相同，积分得 K(r)/K(0)=exp[−mr²/(2βℏ²)]=exp(−πr²/λ²)。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <div class="source-page" id="pdf-page-45">
@@ -2212,6 +2304,9 @@ Q_N&amp;\simeq \frac1{N!h^{3N}}
                 <p>例如交换前两个标签，矩阵元含 δᵢⱼ。求和后前两粒子的因子为 ∑ᵢ exp(−2βεᵢ)=q₂，第三个给 q₁。三循环则要求 i=j=k，权重为 exp(−3βεᵢ)。</p>
                 <p>两种三循环都要求三个标签相同，均给 q₃。三循环是偶排列。除以 3! 后得 Q₃=(q₁³±3q₁q₂+2q₃)/6，上号为玻色。</p>
               </details>
+              <label class="practice-done">
+                <input type="checkbox" autocomplete="off"> 已完成本题
+              </label>
             </div>
           </div>
           <div class="source-page" id="pdf-page-46">
@@ -2398,6 +2493,34 @@ Q_N&amp;\simeq \frac1{N!h^{3N}}
     }
     refresh();
   })();
+  </script>
+  <script>
+  for (const box of document.querySelectorAll('.practice-done input')) {
+    const exercise = box.closest('.exam-practice');
+    const title = exercise.querySelector('.example-title').textContent.trim();
+    const key = 'thermal.chapter4.completed.' + exercise.id;
+    box.setAttribute('aria-label', title + '，已完成本题');
+    function showStorageNotice() {
+      if (exercise.querySelector('.storage-notice')) return;
+      const notice = document.createElement('small');
+      notice.className = 'storage-notice';
+      notice.textContent = '浏览器限制了存储，勾选仅在当前页面有效。';
+      exercise.append(notice);
+    }
+    try {
+      box.checked = localStorage.getItem(key) === '1';
+    } catch {
+      showStorageNotice();
+    }
+    box.addEventListener('change', () => {
+      try {
+        if (box.checked) localStorage.setItem(key, '1');
+        else localStorage.removeItem(key);
+      } catch {
+        showStorageNotice();
+      }
+    });
+  }
   </script>
 </body>
 </html>
